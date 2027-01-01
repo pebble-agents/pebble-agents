@@ -16,6 +16,8 @@ const BONE = "#f0ead9";
 const ORANGE = "#e86a30";
 const FAR = 200;
 const FOV = 20;
+/** The way the pebble turns as the day goes by. */
+const AXIS = new THREE.Vector3(0, 0, 1);
 
 /** How the world is framed at one point of the page. Lengths are in units of `min(height, width * 1.15)`. */
 export interface Stage {
@@ -28,6 +30,8 @@ export interface Stage {
   turn: number;
   /** How far up its face is looking: 0 is straight at you. */
   gaze: number;
+  /** How far its face has turned to the side: below 0 is left, toward the words. */
+  side: number;
   /** 0 is day, 1 is night. */
   night: number;
   sky: [string, string];
@@ -182,6 +186,7 @@ export function between(a: Stage, b: Stage, t: number): Stage {
     r: mix(a.r, b.r, t),
     turn: mix(a.turn, b.turn, t),
     gaze: mix(a.gaze, b.gaze, t),
+    side: mix(a.side, b.side, t),
     night: mix(a.night, b.night, t),
     sky: [blend(a.sky[0], b.sky[0], t), blend(a.sky[1], b.sky[1], t)],
     moon: [mix(a.moon[0], b.moon[0], t), mix(a.moon[1], b.moon[1], t)],
@@ -446,18 +451,19 @@ export class Planet {
     // The pebble looks at you, or at whatever is going on up top, and blinks.
     const ease = dt ? 1 - Math.exp(-dt * 5) : 1;
     this.face.rotation.x += (-stage.gaze + this.look.y * 0.07 - this.face.rotation.x) * ease;
-    this.face.rotation.y += (this.look.x * 0.16 + 0.06 - this.face.rotation.y) * ease;
+    this.face.rotation.y += (stage.side + this.look.x * 0.16 - this.face.rotation.y) * ease;
     if (t > this.blink) this.blink = t + 2.4 + ((t * 7.3) % 3);
     const shut = dt && this.blink - t < 0.14 ? 0.1 : 1;
-    // The ground rises toward the edge, and the eyes stay on it.
-    const up = -this.face.rotation.x;
-    const slope = Math.atan(0.28 * cos(up) * sin(up));
+    // The ground rises toward the edge, and the eyes stay on it, leaning as it does.
+    const lean = (angle: number) => -Math.atan(0.28 * cos(angle) * sin(angle));
+    const { x: tip, y: side } = this.face.rotation;
     for (const eye of this.eyes) {
+      const { x } = eye.position;
       // Where this eye is on the pebble, which has turned underneath it.
-      const turned = PI / 2 - this.globe.rotation.z;
-      const high = sin(up);
-      eye.position.z = ground(cos(turned) * high, sin(turned) * high, cos(up)) * 0.99 + 0.1;
-      eye.rotation.set(slope, eye.position.x / R, 0);
+      const spot = new THREE.Vector3(x, 0, 12).normalize().applyEuler(this.face.rotation);
+      spot.applyAxisAngle(AXIS, -this.globe.rotation.z);
+      eye.position.z = Math.sqrt(ground(spot.x, spot.y, spot.z) ** 2 - x * x) + 0.1;
+      eye.rotation.set(lean(tip), x / R + lean(side), 0);
     }
     for (const eye of this.eyes) eye.scale.y += (shut - eye.scale.y) * (dt ? min(1, dt * 30) : 1);
 

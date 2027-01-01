@@ -18,19 +18,70 @@ const PEOPLE: Place[] = [
 ];
 
 const WIDE: Stage[] = [
-  { x: 0.5, y: 1.35, r: 0.56, turn: 0, gaze: 0.92, night: 0, sky: ["#8fa8ff", "#cfdaff"], moon: [52, 1.36] },
-  { x: 0.75, y: 1.04, r: 0.52, turn: STEP, gaze: 0.5, night: 0, sky: ["#79b0ff", "#d3e8ff"], moon: [62, 1.3] },
-  { x: 0.75, y: 1.04, r: 0.52, turn: STEP * 2, gaze: 0.5, night: 0, sky: ["#5c9fff", "#c3e2ff"], moon: [78, 1.28] },
-  { x: 0.75, y: 1.28, r: 0.68, turn: STEP * 3, gaze: 0.66, night: 0.1, sky: ["#ff8a5c", "#ffcb9a"], moon: [40, 1.2] },
-  { x: 0.75, y: 1.04, r: 0.52, turn: STEP * 4, gaze: 0.3, night: 1, sky: ["#0e0f24", "#2d2f63"], moon: [43, 1.36] },
-  { x: 0.5, y: 1.35, r: 0.58, turn: 1, gaze: 0.92, night: 0, sky: ["#a7bbff", "#ffdcc6"], moon: [47, 1.3] },
+  {
+    x: 0.5,
+    y: 1.35,
+    r: 0.56,
+    turn: 0,
+    gaze: 0.92,
+    side: 0.06,
+    night: 0,
+    sky: ["#8fa8ff", "#cfdaff"],
+    moon: [52, 1.36],
+  },
+  {
+    x: 0.75,
+    y: 1.04,
+    r: 0.52,
+    turn: STEP,
+    gaze: 0.64,
+    side: -0.34,
+    night: 0,
+    sky: ["#79b0ff", "#d3e8ff"],
+    moon: [62, 1.3],
+  },
+  {
+    x: 0.75,
+    y: 1.04,
+    r: 0.52,
+    turn: STEP * 2,
+    gaze: 0.64,
+    side: -0.34,
+    night: 0,
+    sky: ["#5c9fff", "#c3e2ff"],
+    moon: [78, 1.28],
+  },
+  {
+    x: 0.75,
+    y: 1.28,
+    r: 0.68,
+    turn: STEP * 3,
+    gaze: 0.86,
+    side: -0.3,
+    night: 0.1,
+    sky: ["#ff8a5c", "#ffcb9a"],
+    moon: [40, 1.2],
+  },
+  {
+    x: 0.75,
+    y: 1.04,
+    r: 0.52,
+    turn: STEP * 4,
+    gaze: 0.64,
+    side: -0.34,
+    night: 1,
+    sky: ["#0e0f24", "#2d2f63"],
+    moon: [43, 1.36],
+  },
+  { x: 0.5, y: 1.35, r: 0.58, turn: 1, gaze: 0.92, side: 0.06, night: 0, sky: ["#a7bbff", "#ffdcc6"], moon: [47, 1.3] },
 ];
 const LAST: Stage = {
   x: 0.5,
-  y: 1.31,
+  y: 1.24,
   r: 0.56,
   turn: 1,
-  gaze: 0.98,
+  gaze: 1.1,
+  side: 0.06,
   night: 0.92,
   sky: ["#0e0f24", "#383a78"],
   moon: [47, 1.32],
@@ -38,8 +89,17 @@ const LAST: Stage = {
 
 /** On an upright screen the words are on top and the ground starts three quarters of the way down. */
 const narrow = (s: Stage): Stage => {
-  const r = s.r > 0.64 ? 0.68 : 0.6;
-  return { ...s, x: 0.5, y: 0.75 + r * Math.min(1, (innerWidth / innerHeight) * 1.15), r, moon: [34, 1.36] };
+  const near = s.r > 0.64;
+  const r = near ? 0.68 : 0.6;
+  return {
+    ...s,
+    x: 0.5,
+    side: 0.06,
+    gaze: Math.max(s.gaze, near ? 1.06 : 0.95),
+    y: 0.75 + r * Math.min(1, (innerWidth / innerHeight) * 1.15),
+    r,
+    moon: [34, 1.36],
+  };
 };
 
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
