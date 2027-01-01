@@ -1,4 +1,6 @@
-// Bundles src/site (the live world on the website) into docs/live. Run after changing src/site or src/components/world.
+// Bundles src/site (the live world on the website) into docs/live and copies the logo.
+// Run after changing src/site, src/components/world or the app icons.
+import { copyFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
@@ -14,3 +16,5 @@ await build({
     },
   },
 });
+copyFileSync(path.join(root, 'public/pebble-icon.svg'), path.join(root, 'docs/mark.svg'));
+copyFileSync(path.join(root, 'src-tauri/icons/128x128@2x.png'), path.join(root, 'docs/pebble-icon.png'));

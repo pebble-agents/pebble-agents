@@ -9,7 +9,7 @@ Run:  python3 scripts/make_icon.py && pnpm tauri icon src-tauri/icons/icon.png
 
 import re
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 
 CANVAS = 1024
 # Apple's macOS app-icon grid: the shape occupies 824 of the 1024 canvas, the
@@ -18,10 +18,7 @@ CANVAS = 1024
 SHAPE = 824
 SS = 2  # supersample factor for edge antialiasing
 
-# A warm charcoal plate. The mark on it comes from public/pebble-icon.svg, which
-# the app shows too. docs/index.html (#mark) holds a copy.
-PLATE_TOP = (38, 35, 31)
-PLATE_BOTTOM = (20, 19, 17)
+# The app shows this drawing too, and build-site.mjs copies it to the website.
 MARK = "public/pebble-icon.svg"
 
 
@@ -43,18 +40,6 @@ def squircle_mask(size: int, n: float = 5.0) -> Image.Image:
     return m
 
 
-def gradient(size: int) -> Image.Image:
-    g = Image.new("RGB", (size, size))
-    d = ImageDraw.Draw(g)
-    for i in range(size):
-        t = i / (size - 1)
-        d.line(
-            [(0, i), (size, i)],
-            fill=tuple(round(a + (b - a) * t) for a, b in zip(PLATE_TOP, PLATE_BOTTOM)),
-        )
-    return g
-
-
 def outline(d: str) -> list[tuple[float, float]]:
     """Points along an SVG path made of one M and cubic C segments."""
     n = [float(v) for v in re.findall(r"-?[\d.]+", d)]
@@ -69,25 +54,34 @@ def outline(d: str) -> list[tuple[float, float]]:
     return points
 
 
-def draw_mark(img: Image.Image, size: int) -> None:
-    """The pebble, its eyes and its small friend, read from the SVG."""
-    d = ImageDraw.Draw(img)
+def draw_mark(size: int) -> Image.Image:
+    """The sky, the pebble with its light side, its small friend and its eyes,
+    read from the SVG."""
     u = size / 100  # one percent of the tile, so all numbers read as percentages
     with open(MARK) as f:
         svg = f.read()
+    sky = re.search(r'<rect [^>]*fill="([^"]+)"', svg)
     stones = re.findall(r'<path id="[^"]+" d="([^"]+)" fill="([^"]+)"', svg)
-    eyes = re.findall(r'<ellipse cx="([\d.]+)" cy="([\d.]+)" rx="([\d.]+)" ry="([\d.]+)"', svg)
-    assert len(stones) == 2 and len(eyes) == 2, f"unexpected shapes in {MARK}"
-    for path, fill in stones:
-        d.polygon([(x * u, y * u) for x, y in outline(path)], fill=fill)
-    for x, y, rx, ry in ([float(v) * u for v in eye] for eye in eyes):
-        d.ellipse([x - rx, y - ry, x + rx, y + ry], fill=PLATE_BOTTOM)
+    dots = re.findall(r'<ellipse cx="([\d.]+)" cy="([\d.]+)" rx="([\d.]+)" ry="([\d.]+)" fill="([^"]+)"', svg)
+    assert sky and len(stones) == 2 and len(dots) == 5, f"unexpected shapes in {MARK}"
+
+    img = Image.new("RGB", (size, size), sky[1])
+    (stone, shade), (light, bright) = [([(x * u, y * u) for x, y in outline(d)], fill) for d, fill in stones]
+    edge, lit = Image.new("L", img.size), Image.new("L", img.size)
+    ImageDraw.Draw(edge).polygon(stone, fill=255)
+    ImageDraw.Draw(lit).polygon(light, fill=255)
+    img.paste(shade, mask=edge)
+    img.paste(bright, mask=ImageChops.multiply(edge, lit))
+    d = ImageDraw.Draw(img)
+    for *numbers, fill in dots:
+        x, y, rx, ry = (float(v) * u for v in numbers)
+        d.ellipse([x - rx, y - ry, x + rx, y + ry], fill=fill)
+    return img
 
 
 def build() -> Image.Image:
     big = SHAPE * SS
-    tile = gradient(big)
-    draw_mark(tile, big)
+    tile = draw_mark(big)
     tile.putalpha(squircle_mask(big))
     tile = tile.resize((SHAPE, SHAPE), Image.LANCZOS)
 

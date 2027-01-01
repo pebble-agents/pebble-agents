@@ -8,12 +8,12 @@ const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<'
 assert.equal(escape('<a "x">&'), '&lt;a &quot;x&quot;&gt;&amp;');
 const packs = marketplaceCatalog().map(x => x.gap).filter(x => !['market-research-desk', 'finance-desk'].includes(x.slug));
 assert.equal(new Set(packs.map(p => p.slug)).size, packs.length);
-const mark = '<svg viewBox="10 14 80 76" aria-hidden="true"><use href="/mark.svg#mark"/></svg>';
+const mark = '<img src="/mark.svg" width="34" height="34" alt="">';
 const page = (title, description, path, body) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escape(title)} | Pebble Agents</title><meta name="description" content="${escape(description)}">
 <link rel="canonical" href="${origin}${path}"><meta property="og:url" content="${origin}${path}"><meta property="og:type" content="website"><meta property="og:title" content="${escape(title)} | Pebble Agents"><meta property="og:description" content="${escape(description)}"><meta property="og:image" content="${origin}/images/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ece7de"><link rel="icon" href="/pebble-icon.png"><link rel="stylesheet" href="/site.css"><script src="/site.js" defer></script><script src="/live/cast.js" type="module"></script></head>
+<meta name="theme-color" content="#ece7de"><link rel="icon" href="/pebble-icon.png" sizes="256x256"><link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css"><script src="/site.js" defer></script><script src="/live/cast.js" type="module"></script></head>
 <body class="plain"><a class="skip" href="#main">Skip to the page</a>
 <header class="nav"><a class="brand" href="/">${mark}Pebble Agents</a><nav aria-label="Main"><a href="/#day">A day with them</a><a href="/packs/">Teams</a><a href="/#yours">Your data</a><a href="/#questions">Questions</a></nav><a class="btn small" href="${repo}/releases/latest" data-download><span>Download</span></a></header>
 <main class="pack" id="main"><h1>${escape(title)}</h1><p class="lead">${escape(description)}</p>${body}</main>

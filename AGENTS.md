@@ -19,4 +19,5 @@ shell in `src-tauri/`, React 19 + TypeScript UI in `src/`.
 - Never commit API keys, bot tokens or personal data.
 - `docs/packs/`, `docs/sitemap.xml` and `docs/robots.txt` are generated. Change the catalog, then run `node scripts/build-discovery.mjs`.
 - `docs/live/` is generated. Change `src/site/` or `src/components/world/`, then run `node scripts/build-site.mjs`.
+- The logo is `public/pebble-icon.svg`. After changing it, run `scripts/make_icon.py` as its header says, then `node scripts/build-site.mjs`.
 - Don't change version numbers or run `pnpm release`.
