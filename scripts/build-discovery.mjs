@@ -8,29 +8,36 @@ const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<'
 assert.equal(escape('<a "x">&'), '&lt;a &quot;x&quot;&gt;&amp;');
 const packs = marketplaceCatalog().map(x => x.gap).filter(x => !['market-research-desk', 'finance-desk'].includes(x.slug));
 assert.equal(new Set(packs.map(p => p.slug)).size, packs.length);
+const mark = '<svg viewBox="10 14 80 76" aria-hidden="true"><use href="/mark.svg#mark"/></svg>';
 const page = (title, description, path, body) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escape(title)} | Pebble Agents</title><meta name="description" content="${escape(description)}">
-<link rel="canonical" href="${origin}${path}"><meta property="og:url" content="${origin}${path}"><meta property="og:type" content="website"><meta property="og:title" content="${escape(title)} | Pebble Agents"><meta property="og:description" content="${escape(description)}">
-<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/packs.css"></head>
-<body><header><div class="wrap"><a class="brand" href="/">Pebble Agents</a><nav aria-label="Main"><a href="/packs/">Agent packs</a><a href="${repo}">Source</a><a href="${repo}/releases/latest">Download</a></nav></div></header>
-<main class="wrap pack-page"><p class="label">AI agent packs for macOS</p><h1>${escape(title)}</h1><p class="sub">${escape(description)}</p>${body}</main>
-<footer><div class="wrap"><a href="/">Pebble Agents</a><a href="${repo}/issues">Help and feedback</a></div></footer></body></html>\n`;
+<link rel="canonical" href="${origin}${path}"><meta property="og:url" content="${origin}${path}"><meta property="og:type" content="website"><meta property="og:title" content="${escape(title)} | Pebble Agents"><meta property="og:description" content="${escape(description)}"><meta property="og:image" content="${origin}/images/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ece7de"><link rel="icon" href="/pebble-icon.png"><link rel="stylesheet" href="/site.css"><script src="/site.js" defer></script><script src="/live/cast.js" type="module"></script></head>
+<body class="plain"><a class="skip" href="#main">Skip to the page</a>
+<header class="nav"><a class="brand" href="/">${mark}Pebble Agents</a><nav aria-label="Main"><a href="/#day">A day with them</a><a href="/packs/">Teams</a><a href="/#yours">Your data</a><a href="/#questions">Questions</a></nav><a class="btn small" href="${repo}/releases/latest" data-download><span>Download</span></a></header>
+<main class="pack" id="main"><h1>${escape(title)}</h1><p class="lead">${escape(description)}</p>${body}</main>
+<footer><p>Pebble Agents. Made in the open, MIT license.</p><nav aria-label="Footer"><a href="/packs/">All teams</a><a href="${repo}/releases">Releases</a><a href="${repo}">Source</a><a href="${repo}/issues">Report a problem</a></nav></footer></body></html>\n`;
+/** Somebody from the app, drawn live by docs/live/cast.js. */
+const living = name => `<canvas data-agent="${escape(name)}" aria-hidden="true"></canvas>`;
+/** Roles read "Writer: drafts articles…": the job, then what it is. */
+const job = role => escape(role.split(':')[0]);
+const does = role => escape(role.split(':').slice(1).join(':').trim().replace(/^./, c => c.toUpperCase()));
 const paths = ['/','/packs/'];
 await mkdir(new URL('../docs/packs/', import.meta.url), {recursive:true});
 for (const pack of packs) {
   assert.match(pack.slug, /^[a-z0-9-]+$/);
   const path = `/packs/${pack.slug}/`;
   paths.push(path);
-  const body = `<h2>Meet the team</h2><div class="pack-grid">${pack.agents.map(a => `<article><h3>${escape(a.name)}</h3><p>${escape(a.role)}</p><ul>${a.skills.filter(s=>s.enabled).map(s=>`<li>${escape(s.name)}: ${escape(s.description)}</li>`).join('')}</ul></article>`).join('')}</div>
-${pack.knowledge?.length ? `<h2>Shared knowledge included</h2><ul>${pack.knowledge.map(d=>`<li>${escape(d.title)}</li>`).join('')}</ul>` : '<p>Add your own reference documents to give this team context for your work.</p>'}
-<h2>Start with ${escape(pack.name)}</h2><ol><li><a href="${repo}/releases/latest">Download Pebble Agents for macOS</a> and connect your Claude runtime.</li><li>Open Marketplace, find <strong>${escape(pack.name)}</strong>, and install the pack.</li><li>Open the pack chat and describe your task. Pebble Agents selects an agent and can hand work between up to three agents.</li></ol>
-<p>You can also open an agent directly for a single-agent response. Customize its instructions, skills, knowledge and memory before running it. Remote chat uses Telegram or Discord while Pebble Agents is running on your Mac.</p>
-<p>Workspace data is stored locally. Prompts and relevant context go to your configured model provider; connected tools use their own services. Review generated work before using it.</p><p><a href="/packs/">Explore all packs</a></p>`;
+  const body = `<ul class="lineup" style="--n:${pack.agents.length}">${pack.agents.map(a => `<li>${living(a.name)}<b>${escape(a.name)}</b><span>${job(a.role)}</span></li>`).join('')}</ul>
+<h2>Who does what</h2><div class="people">${pack.agents.map(a => `<div><h3>${escape(a.name)}</h3><p>${does(a.role) || job(a.role)}</p><ul>${a.skills.filter(s=>s.enabled).map(s=>`<li>${escape(s.name)}</li>`).join('')}</ul></div>`).join('')}</div>
+${pack.knowledge?.length ? `<h2>What they already know</h2><ul class="docs">${pack.knowledge.map(d=>`<li>${escape(d.title)}</li>`).join('')}</ul><p>Add your own documents and they’ll read those before answering too.</p>` : ''}
+<h2>Start with ${escape(pack.name)}</h2><ol class="how"><li><a href="${repo}/releases/latest">Download Pebble Agents for Mac</a> and connect Claude or ChatGPT.</li><li>Open Explore, find <strong>${escape(pack.name)}</strong> and choose Start chatting.</li><li>Say what you need.${pack.agents.length > 1 ? ' Tick “Ask the team” to let them hand work to each other.' : ''}</li></ol>
+<p>Everything about them can be changed: instructions, skills, knowledge and memory. Your chats and files stay on your Mac. Your messages, and what’s needed to answer them, go to the AI provider you connect. Check their work before you rely on it.</p>`;
   await mkdir(new URL(`../docs${path}`, import.meta.url), {recursive:true});
   await writeFile(new URL(`../docs${path}index.html`, import.meta.url), page(pack.name,pack.description,path,body));
 }
-await writeFile(new URL('../docs/packs/index.html', import.meta.url),page('Ready-made AI agent teams','Find a team for writing, coding, research, studying or your next job. Install a pack in Pebble Agents and customize it for your work.','/packs/',`<div class="pack-grid">${packs.map(p=>`<article><h2><a href="/packs/${p.slug}/">${escape(p.name)}</a></h2><p>${escape(p.description)}</p><p>${p.agents.length} ${p.agents.length === 1 ? 'agent' : 'agents'} · ${escape(p.agents.map(a=>a.name).join(', '))}</p></article>`).join('')}</div>`));
+await writeFile(new URL('../docs/packs/index.html', import.meta.url),page('Find your team','Ready-made teams for writing, coding, research, studying or your next job. Start with one and make it yours.','/packs/',`<div class="all">${packs.map(p=>`<a href="/packs/${p.slug}/"><div class="row">${p.agents.map(a=>living(a.name)).join('')}</div><h2>${escape(p.name)}</h2><p>${escape(p.description)}</p></a>`).join('')}</div>`));
 await writeFile(new URL('../docs/sitemap.xml',import.meta.url),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map(p=>`<url><loc>${origin}${p}</loc></url>`).join('')}</urlset>\n`);
 await writeFile(new URL('../docs/robots.txt',import.meta.url),`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 for (const path of paths) {

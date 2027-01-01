@@ -18,4 +18,5 @@ shell in `src-tauri/`, React 19 + TypeScript UI in `src/`.
 - Never weaken approvals for machine actions, the blocked credential folders, or how keys are kept out of exports.
 - Never commit API keys, bot tokens or personal data.
 - `docs/packs/`, `docs/sitemap.xml` and `docs/robots.txt` are generated. Change the catalog, then run `node scripts/build-discovery.mjs`.
+- `docs/live/` is generated. Change `src/site/` or `src/components/world/`, then run `node scripts/build-site.mjs`.
 - Don't change version numbers or run `pnpm release`.

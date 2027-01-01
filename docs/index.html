@@ -3,399 +3,178 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pebble Agents — AI agent teams for writing, coding and research</title>
-<meta name="description" content="Chat with AI agent teams on your Mac. Explore ready-made packs for writing, coding and research, with shared knowledge and Telegram or Discord access.">
-<meta property="og:title" content="Pebble Agents — your agents, your machine">
-<meta property="og:description" content="Chat with an agent or a whole team. Build and share packs for writing, coding and research on macOS.">
-<meta property="og:type" content="website">
+<title>Pebble Agents: your own team of AI agents, on your Mac</title>
+<meta name="description" content="A free, open-source Mac app that gives you a team of AI agents. They split the work, ask before they act, and live on your computer.">
 <link rel="canonical" href="https://pebble-agents.vercel.app/">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://pebble-agents.vercel.app/">
-<meta name="twitter:card" content="summary">
-<meta property="og:image" content="https://pebble-agents.vercel.app/pebble-icon.png">
-<meta property="og:image:alt" content="Pebble Agents app icon">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Pebble Agents", "url": "https://pebble-agents.vercel.app/", "applicationCategory": "ProductivityApplication", "operatingSystem": "macOS 10.15 or later", "downloadUrl": "https://github.com/pebble-agents/pebble-agents/releases/latest", "description": "A desktop workspace for AI agent teams, pack chat, knowledge, memory and remote access."}</script>
-<meta name="theme-color" content="#11100e">
+<meta property="og:title" content="A small world that works for you">
+<meta property="og:description" content="Your own team of AI agents, living on your Mac. Free and open source.">
+<meta property="og:image" content="https://pebble-agents.vercel.app/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cartoon animals standing on a small pebble-shaped planet with two eyes">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Pebble Agents", "url": "https://pebble-agents.vercel.app/", "applicationCategory": "ProductivityApplication", "operatingSystem": "macOS 10.15 or later", "downloadUrl": "https://github.com/pebble-agents/pebble-agents/releases/latest", "license": "https://opensource.org/license/mit", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "A desktop workspace for teams of AI agents, with pack chat, knowledge, memory and remote access."}</script>
+<meta name="theme-color" content="#8fa8ff">
 <link rel="icon" href="/pebble-icon.png">
-<link rel="preload" href="fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css">
+<link rel="preload" href="/fonts/unbounded-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script>document.documentElement.className = "live"</script>
+<script src="/site.js" defer></script>
+<script src="/live/home.js" type="module"></script>
 </head>
 <body>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="mark" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#1c1a17"/><path d="M78.7 42.1C78.8 45.7 78.3 49.4 76.9 52.8C75.6 56.2 73.4 59.6 70.7 62.3C68.0 64.9 64.4 67.2 60.7 68.9C57.1 70.6 53.0 71.8 48.8 72.4C44.7 73.1 40.1 73.6 36.0 72.9C31.8 72.2 27.3 70.5 24.1 68.3C21.0 66.0 18.5 62.5 16.9 59.2C15.3 56.0 14.7 52.3 14.3 48.8C13.9 45.3 13.7 41.6 14.7 38.1C15.7 34.7 17.6 30.8 20.3 28.1C23.0 25.3 27.2 23.1 31.0 21.6C34.8 20.2 39.1 19.7 43.2 19.3C47.4 18.9 51.6 18.5 55.7 19.1C59.8 19.7 64.4 20.8 67.8 22.8C71.2 24.8 74.3 28.1 76.1 31.3C77.9 34.5 78.5 38.5 78.7 42.1Z" fill="#ece7de"/><g fill="#1c1a17"><ellipse cx="47" cy="44" rx="4.3" ry="6.6"/><ellipse cx="63.5" cy="42.6" rx="4.3" ry="6.6"/></g><path d="M85.7 75.6C85.8 76.6 85.7 77.7 85.4 78.6C85.0 79.5 84.4 80.5 83.6 81.3C82.8 82.1 81.7 82.8 80.6 83.3C79.5 83.8 78.3 84.2 77.0 84.4C75.8 84.6 74.4 84.8 73.2 84.6C72.0 84.4 70.7 84.0 69.7 83.4C68.8 82.8 68.1 81.9 67.6 81.1C67.0 80.2 66.8 79.3 66.7 78.3C66.5 77.4 66.4 76.4 66.6 75.4C66.8 74.4 67.3 73.3 68.1 72.5C68.9 71.7 70.1 71.0 71.3 70.5C72.4 70.1 73.7 69.9 75.0 69.7C76.2 69.6 77.5 69.6 78.7 69.7C79.9 69.9 81.2 70.2 82.2 70.7C83.2 71.2 84.1 72.0 84.7 72.8C85.3 73.6 85.6 74.7 85.7 75.6Z" fill="#e86a30"/></symbol>
   <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.8zM14 5.3c.7-.8 1.1-1.9 1-3-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.5z"/></symbol>
   <symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-  <symbol id="i-act" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 18h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-  <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m7 9 3 3-3 3M12 15h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="mark" viewBox="10 14 80 76"><path d="M78.7 42.1C78.8 45.7 78.3 49.4 76.9 52.8C75.6 56.2 73.4 59.6 70.7 62.3C68.0 64.9 64.4 67.2 60.7 68.9C57.1 70.6 53.0 71.8 48.8 72.4C44.7 73.1 40.1 73.6 36.0 72.9C31.8 72.2 27.3 70.5 24.1 68.3C21.0 66.0 18.5 62.5 16.9 59.2C15.3 56.0 14.7 52.3 14.3 48.8C13.9 45.3 13.7 41.6 14.7 38.1C15.7 34.7 17.6 30.8 20.3 28.1C23.0 25.3 27.2 23.1 31.0 21.6C34.8 20.2 39.1 19.7 43.2 19.3C47.4 18.9 51.6 18.5 55.7 19.1C59.8 19.7 64.4 20.8 67.8 22.8C71.2 24.8 74.3 28.1 76.1 31.3C77.9 34.5 78.5 38.5 78.7 42.1Z" fill="#ece7de"/><g fill="#1c1a17"><ellipse cx="47" cy="44" rx="4.3" ry="6.6"/><ellipse cx="63.5" cy="42.6" rx="4.3" ry="6.6"/></g><ellipse cx="76.2" cy="77.2" rx="9.6" ry="7.5" fill="#e86a30"/></symbol>
 </svg>
+<a class="skip" href="#main">Skip to the page</a>
 
-<header class="nav" id="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Pebble Agents home"><svg width="24" height="24"><use href="#mark"/></svg>Pebble Agents</a>
-    <nav class="nav-links" aria-label="Sections">
-      <a href="#features">Features</a>
-      <a href="#install">Install</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <div class="nav-right">
-      <a class="btn btn-sm nav-gh" href="https://github.com/pebble-agents/pebble-agents"><svg width="15" height="15"><use href="#gh"/></svg>Source</a>
-      <a class="btn btn-sm btn-primary" href="https://github.com/pebble-agents/pebble-agents/releases/latest" data-download>Download</a>
-    </div>
-  </div>
+<header class="nav">
+  <a class="brand" href="#top"><svg width="32" height="30" aria-hidden="true"><use href="#mark"/></svg>Pebble Agents</a>
+  <nav aria-label="Main">
+    <a href="#day">A day with them</a>
+    <a href="#teams">Teams</a>
+    <a href="#yours">Your data</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="btn small" href="https://github.com/pebble-agents/pebble-agents/releases/latest" data-download><svg width="17" height="17" aria-hidden="true"><use href="#apple"/></svg><span>Download</span></a>
 </header>
 
-<main id="top">
-  <!-- ============================== Hero ============================== -->
-  <div class="hero">
-    <div class="hero-top">
-    <div class="wrap hero-copy">
-      <a class="eyebrow" href="https://github.com/pebble-agents/pebble-agents/releases/latest"><b>●</b> <span data-version-label>Pebble Agents 1.0</span> — redesigned, with in-app updates</a>
-      <h1>Your agents.<br>Your machine.<br><span class="dim">No middleman.</span></h1>
-      <p class="lede">Chat with a whole team or one agent. Pebble Agents brings ready-made packs for writing, coding and research to your Mac, with shared knowledge, memory and access from Telegram or Discord.</p>
-      <div class="cta">
-        <a class="btn btn-lg btn-primary" href="https://github.com/pebble-agents/pebble-agents/releases/latest" data-download><svg width="17" height="17"><use href="#apple"/></svg>Download for macOS</a>
-        <a class="btn btn-lg" href="https://github.com/pebble-agents/pebble-agents"><svg width="17" height="17"><use href="#gh"/></svg>View the source</a>
-      </div>
-      <div class="meta"><span data-version>Latest release</span><span>macOS 10.15+</span><span>Intel &amp; Apple Silicon</span><span>No account</span></div>
-    </div>
-
-    <!-- Feature dial: half a wheel at the right edge of the screen. It turns one
-         notch at a time; the feature at the ember marker is described inside.
-         Built by the script at the bottom; decorative without it. -->
-    <div class="wheel" id="wheel" role="region" aria-label="Pebble Agents highlights">
-      <div class="dial" id="dial">
-        <div class="ticks" aria-hidden="true"></div>
-        <div class="ring inner" aria-hidden="true"></div>
-      </div>
-      <div class="notch" aria-hidden="true"></div>
-      <div class="readout-panel">
-        <div class="rp-top"><span class="rp-count mono" id="rp-count">01 / 08</span><button class="rp-pause" id="rp-pause" type="button" aria-label="Pause the highlights">pause</button></div>
-        <h3 id="rp-title"></h3>
-        <p id="rp-text"></p>
-      </div>
-    </div>
-    </div>
-
-    <div class="wrap">
-      <!-- A faithful rendition of the Workbench — HTML, so it's sharp at any size. -->
-      <div class="shot reveal" aria-label="The Pebble Agents workbench">
-        <div class="window" role="img" aria-label="Pebble Agents' Workbench: a status readout, a table of agents, setup steps and recent runs">
-          <div class="app" aria-hidden="true">
-            <aside class="side">
-              <div class="brandrow"><span class="lights"><i></i><i></i><i></i></span><svg width="18" height="18"><use href="#mark"/></svg>Pebble Agents<em class="mono" data-version-short>v1.0</em></div>
-              <div class="search">Search <kbd>⌘K</kbd></div>
-              <a class="on"><svg width="14" height="14"><use href="#i-home"/></svg>Workbench</a>
-              <a><svg width="14" height="14"><use href="#i-user"/></svg>Agents<em>4</em></a>
-              <a><svg width="14" height="14"><use href="#i-grid"/></svg>Packs</a>
-              <a><svg width="14" height="14"><use href="#i-book"/></svg>Knowledge</a>
-              <div class="sec">RUN</div>
-              <a><svg width="14" height="14"><use href="#i-clock"/></svg>Schedules</a>
-              <a><svg width="14" height="14"><use href="#i-act"/></svg>Activity</a>
-              <a><svg width="14" height="14"><use href="#i-phone"/></svg>Remote</a>
-              <a><svg width="14" height="14"><use href="#i-term"/></svg>Terminal</a>
-              <div class="grow"></div>
-              <a><svg width="14" height="14"><use href="#i-gear"/></svg>Settings</a>
-              <div class="runtime"><span class="dot" style="background:var(--sage)"></span><div>Claude Code<small>subscription · not metered</small></div></div>
-            </aside>
-            <div class="main">
-              <div class="mhead">
-                <div><b>Alex's workbench</b><small>Wednesday 11 November</small></div>
-                <div class="acts"><span class="chip-btn">Marketplace</span><span class="chip-btn solid">+ New pack</span></div>
-              </div>
-              <div class="mbody">
-                <div class="readout">
-                  <div><span class="label">Agents</span><div class="n">4</div><small>in 3 packs</small></div>
-                  <div><span class="label">On your phone</span><div class="n">1</div><small class="warn">1 waiting for you</small></div>
-                  <div><span class="label">Runs · 24h</span><div class="n">42</div><small>no failures</small></div>
-                  <div><span class="label">Spend · month</span><div class="n">Claude Code</div><small>on subscription</small></div>
-                </div>
-                <div class="cols">
-                  <div>
-                    <div class="h2row">Agents <span>All agents →</span></div>
-                    <table>
-                      <thead><tr><th>Agent</th><th class="hide-sm">Model</th><th style="text-align:right">State</th></tr></thead>
-                      <tbody>
-                        <tr><td><div class="who"><span class="mark m-ember">SC</span><div>Scout<small>Research assistant · Research Lab</small></div></div></td><td class="model hide-sm">Opus 5.5</td><td style="text-align:right"><span class="state"><span class="dot" style="background:var(--sage)"></span>active</span></td></tr>
-                        <tr><td><div class="who"><span class="mark m-sage">SM</span><div>Smith<small>Pair programmer · Code Forge</small></div></div></td><td class="model hide-sm">Sonnet 5.5</td><td style="text-align:right"><span class="state"><span class="dot" style="background:var(--sage)"></span>active</span></td></tr>
-                        <tr><td><div class="who"><span class="mark m-ochre">LE</span><div>Ledger<small>Finance analyst · Finance Desk</small></div></div></td><td class="model hide-sm">Haiku 5.5</td><td style="text-align:right"><span class="state"><span class="dot" style="background:var(--sage)"></span>active</span></td></tr>
-                        <tr><td><div class="who"><span class="mark m-slate">QU</span><div>Quill<small>Writer · Content Studio</small></div></div></td><td class="model hide-sm">Sonnet 5.5</td><td style="text-align:right"><span class="state"><span class="dot" style="background:var(--ink-3)"></span>paused</span></td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <div class="runs-col">
-                    <div class="h2row">Recent runs <span>All runs →</span></div>
-                    <div class="runs"><ul>
-                      <li><span class="dot" style="background:var(--sage)"></span><div><p>Weekly competitor sweep</p><small>Scout · schedule · 2m ago</small></div></li>
-                      <li><span class="dot pulse" style="background:var(--ember)"></span><div><p>Refactor the parser module</p><small>Smith · chat · now</small></div></li>
-                      <li><span class="dot" style="background:var(--sage)"></span><div><p>Friday spend summary</p><small>Ledger · phone · 1h ago</small></div></li>
-                      <li><span class="dot" style="background:var(--sage)"></span><div><p>Summarise inbox threads</p><small>Scout · schedule · 3h ago</small></div></li>
-                      <li><span class="dot" style="background:var(--sage)"></span><div><p>Find last week's invoice</p><small>Scout · phone · 5h ago</small></div></li>
-                    </ul></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+<div class="world">
+  <canvas aria-hidden="true"></canvas>
+  <p class="bubble" data-over="Muse" data-at="1" aria-hidden="true">Friday’s newsletter? Leave it with us.</p>
+  <p class="bubble" data-over="Sleuth" data-at="2" aria-hidden="true">Checking that number…</p>
+  <p class="bubble" data-over="Quill" data-at="2" aria-hidden="true">Shorter. Much shorter.</p>
+  <div class="bubble ask" data-over="Ink" data-at="3" role="group" aria-label="Try it: Ink asks for permission">
+    <p>Can I save <b>newsletter.md</b> to your Desktop?</p>
+    <div><button type="button" data-answer="no">Not now</button><button type="button" class="yes" data-answer="yes">Yes, go ahead</button></div>
   </div>
+  <p class="bubble" data-over="Beacon" data-at="4" aria-hidden="true">Sent it to your phone.</p>
+  <p class="bubble hello" role="status" hidden></p>
+</div>
 
-  <!-- =========================== Principles =========================== -->
-  <div class="wrap principles reveal">
-    <div>
-      <div class="fig fig-local" aria-hidden="true">
-        <div class="mac"><span class="mac-l">your Mac</span><i>chats</i><i>keys</i><i>docs</i><i>memory</i></div>
-        <div class="wire"><span>only the chat</span></div>
-        <div class="cloud">Claude</div>
-      </div>
-      <span class="label">01 · Local</span>
-      <h3>Your workspace lives on your Mac</h3>
-      <p>Agents, chats, keys, documents and memory are stored on this device. Prompts and relevant context are sent to your model provider; connected tools use their own services.</p>
-    </div>
-    <div>
-      <div class="fig fig-gauge" aria-hidden="true">
-        <svg viewBox="0 0 160 92" width="160" height="92">
-          <path d="M12 84 A68 68 0 0 1 148 84" fill="none" stroke="var(--border-strong)" stroke-width="1"/>
-          <path d="M12 84 A68 68 0 0 1 148 84" fill="none" stroke="var(--border-strong)" stroke-width="7" stroke-dasharray="1 9.68" pathLength="214"/>
-          <path d="M12 84 A68 68 0 0 1 22 49" fill="none" stroke="var(--ember)" stroke-width="2"/>
-          <line class="needle" x1="80" y1="84" x2="80" y2="26" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/>
-          <circle cx="80" cy="84" r="3.5" fill="var(--ink)"/>
-        </svg>
-        <div class="gauge-read"><b class="mono">Claude Code</b><small>connected on your Mac</small></div>
-      </div>
-      <span class="label">02 · Connected</span>
-      <h3>Use your existing runtime</h3>
-      <p>Connect Claude Code on your machine or configure your provider API key in Settings. Choose the runtime that fits your workflow.</p>
-    </div>
-    <div>
-      <div class="fig fig-pack" aria-hidden="true">
-        <div class="parts"><i>agents</i><i>skills</i><i>knowledge</i></div>
-        <div class="arrow">→</div>
-        <div class="gapfile"><svg viewBox="0 0 40 48" width="44" height="52"><path d="M4 2h22l10 10v34H4z" fill="var(--surface-2)" stroke="var(--border-strong)"/><path d="M26 2v10h10" fill="none" stroke="var(--border-strong)"/></svg><b class="ext">.gap</b></div>
-      </div>
-      <span class="label">03 · Shareable</span>
-      <h3>Agents you can hand over</h3>
-      <p>A pack bundles agents with their skills, knowledge and setup into one <b class="ext">.gap</b> file. Send it; they install it.</p>
-    </div>
-  </div>
-
-  <!-- ============================ Features ============================ -->
-  <section id="features" class="rule">
-    <div class="wrap">
-      <span class="label">What's inside</span>
-      <h2>A workspace, not a chat box.</h2>
-      <p class="sub">Agents here are things you build, give tools to, schedule and keep running — not a tab you leave open.</p>
-
-      <div class="feature reveal">
-        <div class="copy">
-          <span class="label">Computer access</span>
-          <h3>Let an agent use the machine. On a leash.</h3>
-          <p>Turn it on per agent and it can run commands, write files, take screenshots and click — at your Mac, every action stops and shows you exactly what it's about to do. From your phone, you're only asked about what matters.</p>
-          <ul>
-            <li>Deny is the default; nothing runs unasked</li>
-            <li>Scoped to your home folder; <span class="mono">.ssh</span>, <span class="mono">.aws</span> and other key folders are blocked outright</li>
-            <li>Text from web pages and files can't quietly steer it — those turns get a louder warning</li>
-          </ul>
-        </div>
-        <div class="vig approve" id="v-approve" role="img" aria-label="An approval prompt: the agent shows the exact command and waits for you to allow or deny it">
-          <div class="q"><span class="mark m-ember">SC</span><div><p>Scout wants to run a command</p><small class="ctx">in ~/code/forge · asks every time</small></div></div>
-          <code><span class="p">$</span> <span class="cmd">git status --short &amp;&amp; pnpm test</span><span class="caret"></span></code>
-          <div class="acts"><span class="res mono"></span><span class="mini">Deny</span><span class="mini solid allow">Allow once</span></div>
-        </div>
-      </div>
-
-      <div class="feature flip reveal">
-        <div class="copy">
-          <span class="label">Knowledge</span>
-          <h3>Agents that know your stuff — and remember.</h3>
-          <p>Drop in PDFs, notes and exports. Before every answer Pebble Agents finds the passages that matter and hands them over, using a search model that runs on your Mac.</p>
-          <p>Memory is the other half: short facts an agent keeps across conversations. Write them yourself, or let the agent save them — with your OK first, if you like.</p>
-        </div>
-        <div class="vig" id="v-know" role="img" aria-label="An agent's knowledge: a question finds the matching passage among its documents; two memories, one waiting for approval">
-          <div class="qbar"><svg width="13" height="13" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="qtext">How long do refunds take?</span><span class="caret"></span></div>
-          <div class="vh">Documents <span>3 · read locally</span></div>
-          <div class="docs">
-            <div class="row" data-i="0"><span class="ftype pdf">PDF</span><div class="grow">Refund policy 2026<small>184 KB · 12 pages</small></div><span class="score mono"></span></div>
-            <div class="row" data-i="1"><span class="ftype">MD</span><div class="grow">Support playbook<small>9.2 KB</small></div><span class="score mono"></span></div>
-            <div class="row" data-i="2"><span class="ftype">CSV</span><div class="grow">Q3 orders export<small>61 KB</small></div><span class="score mono"></span></div>
-            <div class="scan"></div>
-          </div>
-          <div class="vh" style="border-top:1px solid var(--border)">Memory <span>2 kept · 1 waiting</span></div>
-          <div class="row"><div class="grow">Alex prefers short answers with sources.</div><span class="toggle" title="Agent saves its own memories"></span></div>
-          <div class="row pending"><div class="grow">Refunds over $500 need a manager.<small>proposed by Scout · just now</small></div><span class="mini">Discard</span><span class="mini solid">Keep</span></div>
-        </div>
-      </div>
-
-      <div class="feature reveal">
-        <div class="copy">
-          <span class="label">Remote</span>
-          <h3>Message your Mac from your phone.</h3>
-          <p>Connect a pack or an agent to a Telegram or Discord bot, pair your phone with a one-time code, and ask for things from anywhere. Everyday steps just happen; anything important asks your phone first.</p>
-          <ul>
-            <li>Only paired phones get answers; everyone else is logged and refused</li>
-            <li>Approve once, allow for 15 minutes, or <span class="mono">/lock</span> it all down</li>
-          </ul>
-        </div>
-        <div class="phone" id="v-phone" role="img" aria-label="A Telegram chat: you ask for a file and to delete an old draft, the agent asks before deleting, you allow it, and the file arrives">
-          <div class="bar"><span class="mark m-ember">SC</span><div>Scout<small>● online · on your Mac</small></div></div>
-          <div class="chat">
-            <div class="b me">send me last week's invoice PDF and delete the old draft</div>
-            <div class="b typing"><i></i><i></i><i></i></div>
-            <div class="b ask">🔐 Scout wants to delete “Invoice-draft.pdf”.<div class="btns"><span class="approve">Allow</span><span>Allow 15 min</span><span>Don't allow</span></div></div>
-            <div class="b it">Deleted the draft. Here is <b>Invoice-0412.pdf</b>.</div>
-            <div class="b it file"><span class="ftype pdf">PDF</span> Invoice-0412.pdf <small class="mono">212 KB</small></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="bento reveal">
-        <div class="tile t-sched" id="w-sched">
-          <span class="label">Schedules</span>
-          <h4>Cron for agents</h4>
-          <p>A morning digest, a Friday report — routines run with nobody watching, and the result can land on your phone.</p>
-          <div class="ruler" aria-hidden="true">
-            <div class="track"></div>
-            <div class="job" style="--at:29.2%"><b>07:00</b>Morning digest</div>
-            <div class="job low" style="--at:56.2%"><b>13:30</b>Inbox sweep</div>
-            <div class="job" style="--at:70.8%"><b>17:00</b>Friday report</div>
-            <div class="head"></div>
-            <div class="hours mono"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
-          </div>
-        </div>
-        <div class="tile t-update" id="w-update">
-          <span class="label">Updates</span>
-          <h4>Stays current on its own</h4>
-          <p>New versions arrive as one button. Only builds signed by the project install.</p>
-          <div class="upd" aria-hidden="true">
-            <div class="upd-btn"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="upd-t">Update to v1.0.2</span></div>
-            <div class="upd-bar"><i></i></div>
-            <small class="mono upd-s">signed · verified · one click</small>
-          </div>
-        </div>
-        <div class="tile t-skills" id="w-skills">
-          <span class="label">Skills</span>
-          <h4>Real tools, not a demo</h4>
-          <div class="skills" aria-hidden="true"><i>Web search</i><i>Read pages</i><i>Python</i><i>Files</i><i>HTTP</i><i>Memory</i><i>MCP</i><i>GitHub</i><i>Slack</i><i>Notion</i></div>
-        </div>
-        <div class="tile t-models" id="w-models">
-          <span class="label">Models</span>
-          <h4>The current Claude family</h4>
-          <div class="seg" aria-hidden="true"><b></b><span>Opus 5.5</span><span>Sonnet 5.5</span><span>Haiku 5.5</span><span>Fable 5.1</span></div>
-          <p class="seg-note mono">pick per agent, or follow your default</p>
-        </div>
-        <div class="tile t-act" id="w-act">
-          <span class="label">Activity</span>
-          <h4>Every run counted</h4>
-          <div class="bars" aria-hidden="true"></div>
-          <div class="act-read mono"><b>Claude Code</b> · 1.2M tokens · 0 failed</div>
-        </div>
-        <div class="tile t-pack">
-          <span class="label">Packs</span>
-          <h4>Build once, share as a file — or a line of text</h4>
-          <p>Build step by step, or describe it and the Architect designs the pack. Imports arrive scrubbed: no tokens, no paired phones, servers off until you look.</p>
-          <div class="share" aria-hidden="true"><span class="mono code">forge:eyJtYWdpYyI6ImZvcmdlLmdhcC92MSIsImdhcCI6eyJuYW1lIjoiUmVzZWFyY2ggTGFiIi…</span><span class="mini">Copy</span></div>
-        </div>
-      </div>
+<main id="main">
+  <section class="hero" id="top" data-stage>
+    <div class="words">
+      <h1>A small world that works for you</h1>
+      <p>Pebble Agents is your own team of AI agents, living on your Mac. Say what you need. They split the work, ask before they act, and bring you the result.</p>
+      <div class="cta"><a class="btn" href="https://github.com/pebble-agents/pebble-agents/releases/latest" data-download><svg width="17" height="17" aria-hidden="true"><use href="#apple"/></svg><span>Download for Mac</span></a><a class="btn quiet" href="#day">See a day with them</a></div>
+      <p class="note" data-note>Free and open source. Works with your Claude or ChatGPT plan.</p>
     </div>
   </section>
 
-  <!-- ============================= Install ============================ -->
-  <section id="install" class="rule">
-    <div class="wrap">
-      <span class="label">Getting started</span>
-      <h2>Three steps. No terminal.</h2>
-      <p class="sub">You don't need Node, Rust, a package manager, or any idea what those are.</p>
-      <div class="install reveal">
-        <div class="rail" aria-hidden="true"><i></i></div>
-        <div><span class="num"><em></em>01</span><h3>Download</h3><p>One universal build for Intel and Apple Silicon Macs.</p><div class="art mono" aria-hidden="true">Pebble.Agents_universal.dmg <span>· universal</span></div></div>
-        <div><span class="num"><em></em>02</span><h3>Drag to Applications</h3><p>The usual Mac install: open the disk image, drag Pebble Agents across.</p><div class="art mono" aria-hidden="true">Pebble Agents.app <span>→</span> /Applications</div></div>
-        <div><span class="num"><em></em>03</span><h3>Open and pick a runtime</h3><p>Point Pebble Agents at Claude Code, or paste an API key. That's the whole setup.</p><div class="art mono" aria-hidden="true"><b>● Claude Code</b> <span>· API key</span></div></div>
-      </div>
-      <p class="firstrun reveal"><b>First launch only:</b> macOS will say <i>“Pebble Agents” Not Opened</i>, because Pebble Agents isn't signed with a Apple Developer ID certificate yet. Click <b>Done</b>, open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. You're asked once; updates install without it.</p>
-      <div class="after reveal">
-        <p><b>After that, it updates itself.</b> When a new version is out, an Update button appears in the sidebar — one click installs it and restarts.</p>
-        <a class="btn btn-primary" href="https://github.com/pebble-agents/pebble-agents/releases/latest" data-download><svg width="16" height="16"><use href="#apple"/></svg>Download for macOS</a>
-      </div>
+  <section class="chapter" id="day" data-stage><div class="pin"><div class="words">
+    <p class="time">9:04 am</p>
+    <h2>Say it once</h2>
+    <p>Talk to the team the way you’d talk to people. One message is enough. The lead picks it up and works out who should do what.</p>
+  </div></div></section>
+
+  <section class="chapter" data-stage><div class="pin"><div class="words">
+    <p class="time">9:05 am</p>
+    <h2>They share the load</h2>
+    <p>Tick “Ask the team” and they hand work to each other: one checks the facts, one writes, one edits. You get a single answer, in one chat.</p>
+  </div></div></section>
+
+  <section class="chapter" data-stage><div class="pin"><div class="words">
+    <p class="time">6:30 pm</p>
+    <h2>They ask before they act</h2>
+    <p>Saving a file, running a command, clicking on your screen: each one waits for your yes. Go on, Ink is waiting for an answer.</p>
+  </div></div></section>
+
+  <section class="chapter dark" data-stage><div class="pin"><div class="words">
+    <p class="time">11:48 pm</p>
+    <h2>Go live your life</h2>
+    <p>Message them from Telegram or Discord, or set a routine for every morning. While your Mac is on and Pebble is open, somebody is on shift.</p>
+  </div></div></section>
+
+  <section class="chapter dawn" data-stage><div class="pin"><div class="words">
+    <p class="time">7:00 am</p>
+    <h2>Everyone deserves a team</h2>
+    <p>Big companies have one. Now you do too: for the newsletter, the bug, the exam, the business you keep meaning to start.</p>
+  </div></div></section>
+
+  <section class="band bone" id="teams">
+    <h2>What’s on your plate?</h2>
+    <p class="lead">Pick something. We’ll introduce you to the team for it.</p>
+    <div class="jobs"><a href="/packs/content-studio/" data-crew="content-studio">Write something worth reading</a><a href="/packs/dev-crew/" data-crew="dev-crew">Ship my code</a><a href="/packs/personal-assistant/" data-crew="personal-assistant">Run my day</a><a href="/packs/study-room/" data-crew="study-room">Learn a subject</a><a href="/packs/data-lab/" data-crew="data-lab">Make sense of data</a><a href="/packs/job-hunt/" data-crew="job-hunt">Land a job</a><a href="/packs/creator-studio/" data-crew="creator-studio">Grow my channel</a><a href="/packs/sales-desk/" data-crew="sales-desk">Win a client</a></div>
+    <div class="stagebox">
+      <p class="crew-ask" aria-hidden="true">Turn my rough notes into Friday's newsletter.</p>
+      <ul class="lineup" aria-live="polite"></ul>
+    </div>
+    <p class="crew-foot"><span>Meet them as they are, or change who they are, what they know and how they work.</span> <b class="crew-name" hidden></b><a class="crew-more" href="/packs/">See every team</a></p>
+  </section>
+
+  <section class="band ink" id="office">
+    <div class="split">
+      <h2>You can see them working</h2>
+      <div><p class="lead">Most AI hides behind a spinner. Yours has an office. They sit down when there’s work, meet when they need each other, raise a hand when they need you, and get a coffee when they don’t.</p>
+      <button class="btn light" type="button" data-everyone>Give everyone something to do</button></div>
+    </div>
+    <div class="office" role="img" aria-label="A live view of the office from the app: three rooms of cartoon animals working at their desks, and a kitchen they share"><canvas></canvas><div class="labels" aria-hidden="true"></div></div>
+    <p class="fine">This is the office from the app, running in your browser with a made-up day.</p>
+  </section>
+
+  <section class="band sky" id="yours">
+    <div class="split mine"><div>
+    <h2>It’s your world, not ours</h2>
+    <p class="lead">There’s no Pebble account, no Pebble server and no tracking in the app. We couldn’t read your chats if we wanted to.</p>
+    </div>
+    <div class="pebbles">
+      <svg viewBox="12 16 77 72" role="img" aria-labelledby="peb-t"><title id="peb-t">Your Mac keeps your chats, files, memory, keys and teams. Only your message and what’s needed to answer it goes to the AI you chose.</title>
+        <path d="M78.7 42.1C78.8 45.7 78.3 49.4 76.9 52.8C75.6 56.2 73.4 59.6 70.7 62.3C68.0 64.9 64.4 67.2 60.7 68.9C57.1 70.6 53.0 71.8 48.8 72.4C44.7 73.1 40.1 73.6 36.0 72.9C31.8 72.2 27.3 70.5 24.1 68.3C21.0 66.0 18.5 62.5 16.9 59.2C15.3 56.0 14.7 52.3 14.3 48.8C13.9 45.3 13.7 41.6 14.7 38.1C15.7 34.7 17.6 30.8 20.3 28.1C23.0 25.3 27.2 23.1 31.0 21.6C34.8 20.2 39.1 19.7 43.2 19.3C47.4 18.9 51.6 18.5 55.7 19.1C59.8 19.7 64.4 20.8 67.8 22.8C71.2 24.8 74.3 28.1 76.1 31.3C77.9 34.5 78.5 38.5 78.7 42.1Z" fill="#ece7de"/><path d="M85.7 75.6C85.8 76.6 85.7 77.7 85.4 78.6C85.0 79.5 84.4 80.5 83.6 81.3C82.8 82.1 81.7 82.8 80.6 83.3C79.5 83.8 78.3 84.2 77.0 84.4C75.8 84.6 74.4 84.8 73.2 84.6C72.0 84.4 70.7 84.0 69.7 83.4C68.8 82.8 68.1 81.9 67.6 81.1C67.0 80.2 66.8 79.3 66.7 78.3C66.5 77.4 66.4 76.4 66.6 75.4C66.8 74.4 67.3 73.3 68.1 72.5C68.9 71.7 70.1 71.0 71.3 70.5C72.4 70.1 73.7 69.9 75.0 69.7C76.2 69.6 77.5 69.6 78.7 69.7C79.9 69.9 81.2 70.2 82.2 70.7C83.2 71.2 84.1 72.0 84.7 72.8C85.3 73.6 85.6 74.7 85.7 75.6Z" fill="#e86a30"/></svg>
+      <div class="stays" aria-hidden="true"><b>Your Mac</b><span>chats</span><span>files</span><span>memory</span><span>keys</span><span>teams</span></div>
+      <div class="leaves"><b>The AI you chose</b><p>gets your message and what it needs to answer. Tools you connect, like GitHub or Slack, get what you ask them for.</p></div>
+    </div></div>
+    <div class="facts">
+      <div><h3>Nothing happens behind your back</h3><p>At your Mac, every action shows the exact command, file or keystrokes first. Say nothing and the answer is no.</p></div>
+      <div><h3>Some doors stay locked</h3><p>Folders that hold your passwords and keys, like .ssh and .aws, are blocked outright. No approval opens them.</p></div>
+      <div><h3>You don’t have to trust us</h3><p>The code is public under the MIT license. <a href="https://github.com/pebble-agents/pebble-agents">Read it on GitHub</a>, change it, or help build it.</p></div>
     </div>
   </section>
 
-  <!-- =============================== FAQ ============================== -->
-  <section id="faq" class="rule">
-    <div class="wrap">
-      <span class="label">Questions</span>
-      <h2>The honest answers.</h2>
-      <div class="faq">
-        <details>
-          <summary>macOS says Pebble Agents is damaged. Is it?</summary>
-          <div class="a">
-            <p>No. You may see <i>"Pebble Agents is damaged and can't be opened"</i> or <i>"Apple cannot check it for malicious software."</i> Pebble Agents is not notarized with an Apple Developer ID. A warning alone does not establish whether a download is safe; use the official GitHub release and check that it is the file you intended to open.</p>
-            <p>To get past it once: open Pebble Agents and let it be blocked, then go to <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. You won't be asked again — and updates install without it.</p>
-          </div>
-        </details>
-        <details>
-          <summary>Does my data go anywhere?</summary>
-          <div class="a">
-            <p>Your workspace is stored on your Mac. There is no Pebble Agents account or hosted backend; using AI and connected services still sends the necessary data to those providers.</p>
-            <p>Network use includes model requests and relevant context, connected tools, remote messaging, the search-model download and update checks. Local search falls back to keyword matching when its model is unavailable.</p>
-          </div>
-        </details>
-        <details>
-          <summary>What do I need to run it?</summary>
-          <div class="a"><p>A Mac and access to a supported Claude runtime. Connect Claude Code or configure an API key in Settings. Your provider’s usage limits still apply. Keep Pebble Agents running on your Mac to receive remote messages or run schedules.</p></div>
-        </details>
-        <details>
-          <summary>How do updates work?</summary>
-          <div class="a"><p>Pebble Agents checks for a new release when it opens and every few hours. When there is one, an <b>Update</b> button appears; it downloads the new version, checks it was signed by the project, installs it and restarts. Builds without a valid signature are refused.</p></div>
-        </details>
-        <details>
-          <summary>Can someone send me a pack that does something nasty?</summary>
-          <div class="a"><p>Imported packs arrive scrubbed: no bot tokens, no paired phones, no remote control, and every MCP server switched off until you've looked at it. Anything that touches your machine still asks first.</p></div>
-        </details>
-        <details>
-          <summary>Windows or Linux?</summary>
-          <div class="a"><p>Not yet. Pebble Agents is built on Tauri, which supports both, so it's a matter of when — not a rewrite. Until then you can build it yourself from the source.</p></div>
-        </details>
+  <section class="band white" id="start">
+    <div class="split start">
+      <div>
+        <h2>Move in today</h2>
+        <ol class="steps">
+          <li><h3>Download it</h3><p>One file for every Mac, Intel or Apple silicon, macOS 10.15 or later. Drag it into Applications.</p></li>
+          <li><h3>Get past Apple’s warning</h3><p>The first time, macOS will refuse to open it, because we don’t have a paid Apple developer certificate yet. Click Done, go to <b>System Settings, Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. It happens once.</p></li>
+          <li><h3>Connect an AI you already use</h3><p>Use Claude Code with your Claude plan, Codex with your ChatGPT plan, or a Claude API key.</p></li>
+        </ol>
+        <div class="price"><p><b>Free</b> The app costs nothing. Your AI provider’s own price and limits still apply.</p><a class="btn" href="https://github.com/pebble-agents/pebble-agents/releases/latest" data-download><svg width="17" height="17" aria-hidden="true"><use href="#apple"/></svg><span>Download for Mac</span></a></div>
       </div>
+      <figure><img src="/images/pack-chat.png" width="1440" height="900" loading="lazy" alt="The app: a group chat with the four animals of the Dev Crew team, and a box to message them"><figcaption>What you’ll see: a team, and a place to talk to it.</figcaption></figure>
     </div>
   </section>
 
-  <!-- ============================== Closer ============================ -->
-  <section class="rule closer">
-    <div class="echo" aria-hidden="true"><div class="echo-ticks"></div><div class="echo-ring"></div></div>
-    <div class="wrap">
-      <span class="label">Pebble Agents</span>
-      <h2>Build agents that work for you — on your own machine.</h2>
-      <div class="cta" style="margin-top:32px">
-        <a class="btn btn-lg btn-primary" href="https://github.com/pebble-agents/pebble-agents/releases/latest" data-download><svg width="17" height="17"><use href="#apple"/></svg>Download for macOS</a>
-        <a class="btn btn-lg" href="https://github.com/pebble-agents/pebble-agents/releases">All releases</a>
-      </div>
-      <div class="meta"><span data-version>Latest release</span><span>Free</span><span>Source on GitHub</span></div>
+  <section class="band white faq" id="questions">
+    <h2>Fair questions</h2>
+    <div>
+      <details><summary>Is it really free?</summary><p>Yes. Pebble Agents is free and open source. The AI behind it isn’t ours: you connect a Claude or ChatGPT plan you already have, or a Claude API key, and that provider’s price and limits apply.</p></details>
+      <details><summary>macOS says it’s damaged or can’t be checked. Is it safe?</summary><p>macOS shows this for apps without a paid Apple certificate, and ours doesn’t have one yet. The warning alone can’t tell you whether a download is safe, so only use the one from our GitHub releases page. To open it once: let it be blocked, then go to System Settings, Privacy &amp; Security, and click Open Anyway. Updates after that are signed by the project, and the app refuses any that aren’t.</p></details>
+      <details><summary>What leaves my Mac?</summary><p>Your messages and the context needed to answer them go to the AI provider you connect. Tools you turn on talk to their own services, and phone messages go through Telegram or Discord. The app also checks GitHub for updates and downloads a small search model once. Chats, documents, memory and keys are stored on your Mac.</p></details>
+      <details><summary>Do I need to know how to code?</summary><p>No. Pick a team and start talking. If you do code, there’s a terminal, MCP servers and full control over every agent.</p></details>
+      <details><summary>Can they work while I’m away?</summary><p>Yes, while your Mac is on and Pebble Agents is open. Set a routine, or message a team from Telegram or Discord. Only phones you’ve paired get an answer.</p></details>
+      <details><summary>Is a team someone else made safe to install?</summary><p>Teams you import arrive without tokens or paired phones, and any outside servers they use stay off until you’ve looked at them. Anything that touches your Mac still asks first.</p></details>
+      <details><summary>Windows or Linux?</summary><p>Not yet. Both are open tasks, and <a href="https://github.com/pebble-agents/pebble-agents/labels/advanced">help is welcome</a>.</p></details>
     </div>
+  </section>
+
+  <section class="finale" data-last>
+    <div class="words">
+      <h2>They’re waiting to meet you</h2>
+      <div class="cta"><a class="btn" href="https://github.com/pebble-agents/pebble-agents/releases/latest" data-download><svg width="17" height="17" aria-hidden="true"><use href="#apple"/></svg><span>Download for Mac</span></a><a class="btn quiet" href="https://github.com/pebble-agents/pebble-agents"><svg width="17" height="17" aria-hidden="true"><use href="#gh"/></svg>See the code</a></div>
+      <p class="note" data-note>Free and open source. <span data-version></span></p>
+    </div>
+    <footer>
+      <p>Pebble Agents. Made in the open, MIT license.</p>
+      <nav aria-label="Footer"><a href="/packs/">All teams</a><a href="https://github.com/pebble-agents/pebble-agents/releases">Releases</a><a href="https://github.com/pebble-agents/pebble-agents/labels/good%20first%20issue">Help build it</a><a href="https://github.com/pebble-agents/pebble-agents/issues">Report a problem</a></nav>
+    </footer>
   </section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <a class="brand" href="#top"><svg width="20" height="20"><use href="#mark"/></svg>Pebble Agents</a>
-    <nav aria-label="Footer">
-      <a href="https://github.com/pebble-agents/pebble-agents">Source</a>
-      <a href="https://github.com/pebble-agents/pebble-agents/releases">Releases</a>
-      <a href="https://github.com/pebble-agents/pebble-agents/issues">Report an issue</a>
-    </nav>
-  </div>
-</footer>
-
-<script src="site.js" defer></script>
 </body>
 </html>

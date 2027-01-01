@@ -75,7 +75,10 @@ hand, and every later version arrives in-app.
 ### Website
 
 The project site is the static page in `docs/`: what Pebble Agents is, and a
-download button pointing at the latest release. Pack discovery pages are generated
+download button pointing at the latest release. Its living world and office are
+the app's own characters, bundled from `src/site/` into `docs/live/` with
+`node scripts/build-site.mjs`. Run that after changing `src/site/` or
+`src/components/world/`, and commit the result. Pack discovery pages are generated
 from the app catalog with Node 24: `node scripts/build-discovery.mjs`. Run this
 after catalog changes and commit the generated `docs/packs/`, sitemap and robots file. `vercel.json` tells Vercel
 to publish just that folder. Pebble Agents itself is a desktop app; it is never

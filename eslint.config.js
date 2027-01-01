@@ -20,7 +20,7 @@ const LAYERS = [
   ["src/lib/routines"],
   ["src/hooks"],
   ["src/components"],
-  ["src/views"],
+  ["src/views", "src/site"],
 ];
 /** Pure files the stores and packs may use although their module sits higher. */
 const LEAVES = ["lib/models/catalog", "lib/models/aiConfig", "lib/history/record"];
