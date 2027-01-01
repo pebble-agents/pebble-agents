@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/mark.svg" width="112" alt="The Pebble Agents logo: a pale stone with two shiny eyes and a small orange pebble, on sky blue"></p>
+
 # Pebble Agents
 
 [![CI](https://github.com/pebble-agents/pebble-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/pebble-agents/pebble-agents/actions/workflows/ci.yml)
