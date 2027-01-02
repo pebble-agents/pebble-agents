@@ -63,6 +63,20 @@ Rust: `pnpm install`, then `pnpm dev` opens it in your browser.
 Every tagged version is built by CI and attached to a release automatically
 (`.github/workflows/release.yml`), so there is nothing to build by hand.
 
+### Install with Homebrew
+
+```bash
+brew tap pebble-agents/pebble-agents https://github.com/pebble-agents/pebble-agents
+brew install --cask pebble-agents/pebble-agents/pebble-agents
+```
+
+macOS blocks the first launch here too; see
+[The first-launch warning](#the-first-launch-warning). After that Pebble Agents
+updates itself, as described below.
+
+`brew uninstall --cask pebble-agents` removes the app and keeps your data. Adding
+`--zap` also moves your packs, chats and keys to the Trash.
+
 ### Updates
 
 Pebble Agents checks for a new release on launch and every six hours. When one is
@@ -96,6 +110,15 @@ That bumps the version, tags it and pushes. CI builds the universal app,
 signs the update, and publishes it with a `latest.json` feed; installed copies
 pick it up within six hours, or immediately from **Settings → Check for
 updates**.
+
+Once the release is published, point the Homebrew cask (`Casks/pebble-agents.rb`) at
+it and commit the change:
+
+```bash
+node scripts/update-cask.ts
+```
+
+It copies the version and the DMG's SHA-256 from the latest GitHub release.
 
 One-time setup: the signing key lives at `~/.tauri/forge-updater.key` (keep
 it secret and backed up — without it you can't ship updates to existing
