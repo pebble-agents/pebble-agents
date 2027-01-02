@@ -1,6 +1,6 @@
 cask "pebble-agents" do
-  version "1.0.14"
-  sha256 "c0a36fcb8866649e362236c61d7a6352f09a7106acc0548a55a52a083f507c47"
+  version "1.0.15"
+  sha256 "7a936fff5994f06ef2dfaa96b628ef3b24ec76120959498d7ac899edb51a2dad"
 
   url "https://github.com/pebble-agents/pebble-agents/releases/download/v#{version}/Pebble.Agents_#{version}_universal.dmg"
   name "Pebble Agents"
