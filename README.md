@@ -111,14 +111,8 @@ signs the update, and publishes it with a `latest.json` feed; installed copies
 pick it up within six hours, or immediately from **Settings → Check for
 updates**.
 
-Once the release is published, point the Homebrew cask (`Casks/pebble-agents.rb`) at
-it and commit the change:
-
-```bash
-node scripts/update-cask.ts
-```
-
-It copies the version and the DMG's SHA-256 from the latest GitHub release.
+CI then points the Homebrew cask (`Casks/pebble-agents.rb`) at the new release and
+commits that to `main`.
 
 One-time setup: the signing key lives at `~/.tauri/forge-updater.key` (keep
 it secret and backed up — without it you can't ship updates to existing

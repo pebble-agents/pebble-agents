@@ -75,3 +75,27 @@ jobs:
           releaseDraft: false
           # latest.json is the update feed installed apps poll.
           includeUpdaterJson: true
+
+  # Its own job, so a problem here never fails a release that already shipped.
+  cask:
+    needs: dmg
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Point the Homebrew cask at this release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/update-cask.ts
+          if git diff --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Point the Homebrew cask at $GITHUB_REF_NAME"
+          git push
