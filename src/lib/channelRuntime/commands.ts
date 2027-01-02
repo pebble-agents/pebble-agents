@@ -1,9 +1,10 @@
 /**
  * Owner slash-commands. Each command is one entry in COMMANDS; adding or
- * removing a command touches nothing else (update HELP to match).
+ * removing a command touches nothing else (update DESCRIPTIONS to match).
  */
-import type { Channel } from "@/types/domain";
+import type { BotKind, Channel } from "@/types/domain";
 import type { ChannelRef } from "@/lib/security/approval";
+import { commandText } from "@/lib/shared/bots";
 import { logger } from "@/lib/platform/log";
 import { invoke } from "@/lib/platform";
 import { sendImageToChannel } from "@/lib/tools";
@@ -15,20 +16,25 @@ import { abortChat, stillPaired } from "./runs";
 import { chatKeyOf, isPack, quiet, rt, sendText, type Host, type InboundMessage } from "./send";
 import { isRestricted, runtimeFor } from "@/lib/security/agentPermissions";
 
-export const HELP = [
-  "Just message me what you need — I'll do it and report back.",
-  "I only stop to ask about things that matter, like deleting or installing something.",
-  "To pick who answers in a team, start with their @Name.",
-  "",
-  "/pending — show questions waiting for your answer",
-  "/status — what I’m doing right now",
-  "/stop — stop the current task",
-  "/new — start a fresh conversation",
-  "/live — three pictures of your screen, five seconds apart",
-  "/screenshot — a picture of your screen right now",
-  "/lock — stop “Allow 15 min” early",
-  "/unpair — disconnect this chat",
-].join("\n");
+const DESCRIPTIONS = {
+  pending: "show questions waiting for your answer",
+  status: "what I’m doing right now",
+  stop: "stop the current task",
+  new: "start a fresh conversation",
+  live: "three pictures of your screen, five seconds apart",
+  screenshot: "a picture of your screen right now",
+  lock: "stop “Allow 15 min” early",
+  unpair: "disconnect this chat",
+};
+
+export const helpFor = (kind: BotKind) =>
+  [
+    "Just message me what you need — I'll do it and report back.",
+    "I only stop to ask about things that matter, like deleting or installing something.",
+    "To pick who answers in a team, start with their @Name.",
+    "",
+    ...Object.entries(DESCRIPTIONS).map(([name, does]) => `${commandText(kind, name)} — ${does}`),
+  ].join("\n");
 
 export interface CommandContext {
   /** The agent or pack this bot fronts. */
@@ -56,7 +62,9 @@ function remoteState({ host, channel, chatKey, ref }: CommandContext): string {
     : `${host.name} · ${labels[runtimeFor(host, settings.runtime)]}`;
   return [
     who,
-    busy ? "Working on something (send /stop to cancel)" : "Free, waiting for your next message",
+    busy
+      ? `Working on something (send ${commandText(ref.kind, "stop")} to cancel)`
+      : "Free, waiting for your next message",
     channel.remoteControl
       ? "I can use your Mac, and ask before anything important"
       : "I can chat, but not use your Mac",
@@ -71,7 +79,10 @@ function remoteState({ host, channel, chatKey, ref }: CommandContext): string {
 
 const help: Command = ({ host, ref }) =>
   quiet(
-    sendText(ref, `${host.name} — ${isPack(host) ? host.agents.map((a) => a.name).join(", ") : host.role}\n\n${HELP}`),
+    sendText(
+      ref,
+      `${host.name} — ${isPack(host) ? host.agents.map((a) => a.name).join(", ") : host.role}\n\n${helpFor(ref.kind)}`,
+    ),
   );
 
 const log = logger("channels");

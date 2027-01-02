@@ -85,7 +85,7 @@ export interface McpServer {
  * else's messages ever reach the agent.
  */
 export interface ChannelOwner {
-  /** Provider user id (Telegram `from.id`, Discord `author.id`). */
+  /** Provider user id (Telegram `from.id`, Discord `author.id`, Slack `user`). */
   id: string;
   name: string;
   /** Chat they paired from — where approvals and routine results go. */
@@ -93,14 +93,18 @@ export interface ChannelOwner {
   pairedAt: number;
 }
 
+/** A messaging app whose bots can front an agent. */
+export type BotKind = "telegram" | "discord" | "slack";
+
 /** A messaging channel that fronts an agent (Telegram, Discord, …). */
 export interface Channel {
   id: ID;
-  kind: "telegram" | "discord" | "slack" | "web";
+  kind: BotKind | "web";
   label: string;
   status: "active" | "inactive";
   /** Provider token; stored locally only, never exported. */
   token?: string;
+  /** Provider settings. Can hold secrets (a webhook, Slack's `appToken`): only `trigger` is ever exported. */
   config?: Record<string, string>;
   /** Paired people. Empty = nobody can use the bot yet. */
   owners?: ChannelOwner[];
@@ -211,7 +215,7 @@ export interface ChatMessage {
 
 /** Where a conversation came from, when it wasn't the in-app chat. */
 export interface ConversationOrigin {
-  kind: "telegram" | "discord";
+  kind: BotKind;
   /** `${channelKey}:${chatId}` — one running thread per phone chat. */
   key: string;
   from: string;

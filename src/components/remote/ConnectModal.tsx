@@ -66,7 +66,7 @@ export function ConnectModal({
           </Field>
           <fieldset>
             <legend className="label mb-2">Messaging app</legend>
-            <div className="grid gap-2 sm:grid-cols-2">
+            <div className="grid gap-2 sm:grid-cols-3">
               {PROVIDERS.map((p) => (
                 <button
                   key={p}

@@ -13,7 +13,14 @@ import { useSettings } from "@/stores/settings";
 import { useChannelRuntime, channelKey, type RemoteActivity } from "@/stores/channelRuntime";
 import { answerApproval, hostChannels, isPack, syncKeepAwake, type Host } from "@/lib/channelRuntime";
 import { isDesktop } from "@/lib/platform";
+import { isBotKind } from "@/lib/shared/bots";
 import { relativeTime } from "@/lib/shared/format";
+
+const INTRO: Record<ChannelKind, string> = {
+  telegram: "Start a private chat with your bot. You’ll need a token from @BotFather.",
+  discord: "Use a channel in your server. Have your bot token and channel ID ready.",
+  slack: "Message your bot directly or in a channel. You’ll create a Slack app and copy two tokens.",
+};
 
 /**
  * The phone side of Pebble Agents in one place: which packs and agents are reachable,
@@ -43,7 +50,7 @@ export function RemoteView() {
     () =>
       hosts.flatMap((h) =>
         hostChannels(h)
-          .filter((c) => (c.kind === "telegram" || c.kind === "discord") && c.token)
+          .filter((c) => isBotKind(c.kind) && c.token)
           .map((c) => ({ host: h, kind: c.kind as ChannelKind, key: channelKey(h.id, c.id), channel: c })),
       ),
     [hosts],
@@ -59,7 +66,7 @@ export function RemoteView() {
     <div>
       <PageHeader
         title="Phone access"
-        subtitle="Chat with your assistants on Telegram or Discord."
+        subtitle="Chat with your assistants on Telegram, Discord or Slack."
         actions={
           connections.length > 0 && (
             <Button variant="primary" icon="plus" onClick={() => setConnectOpen("telegram")}>
@@ -117,7 +124,7 @@ export function RemoteView() {
               ) : (
                 <section>
                   <h2 className="mb-3 text-sm font-semibold">Connect your first bot</h2>
-                  <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] gap-3">
                     {PROVIDERS.map((kind) => (
                       <button
                         key={kind}
@@ -129,11 +136,7 @@ export function RemoteView() {
                           <Icon name={PROVIDER[kind].icon} size={21} />
                         </span>
                         <span className="font-semibold">{PROVIDER[kind].name}</span>
-                        <span className="flex-1 text-[13px] leading-relaxed text-ink-2">
-                          {kind === "telegram"
-                            ? "Start a private chat with your bot. You’ll need a token from @BotFather."
-                            : "Use a channel in your server. Have your bot token and channel ID ready."}
-                        </span>
+                        <span className="flex-1 text-[13px] leading-relaxed text-ink-2">{INTRO[kind]}</span>
                         <span className="mt-1 flex items-center gap-1.5 text-[13px] font-medium text-brand">
                           Connect {PROVIDER[kind].name}
                           <Icon name="arrowRight" size={15} />

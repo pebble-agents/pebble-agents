@@ -2,8 +2,9 @@
 //! provider for inbound messages, emits each one to the frontend as a
 //! `channel://message` event (where the sender is authorised and the agent
 //! generates a reply), and exposes send commands to deliver replies, approval
-//! prompts and files. Telegram and Discord are both fully bidirectional
-//! (Discord additionally supports plain outbound webhooks).
+//! prompts and files. Telegram, Discord and Slack are all fully bidirectional
+//! (Discord additionally supports plain outbound webhooks). Slack is the one
+//! that isn't polled: it pushes events over a WebSocket this Mac opens.
 //!
 //! Nothing here decides who may talk to an agent — the frontend checks every
 //! inbound sender against the channel's paired owners before anything runs.
@@ -20,6 +21,7 @@ use tauri::{Emitter, State};
 
 pub mod discord;
 pub mod files;
+pub mod slack;
 pub mod telegram;
 
 #[derive(Default)]
@@ -27,8 +29,8 @@ pub struct ChannelState {
     running: Mutex<HashMap<String, Arc<AtomicBool>>>,
 }
 
-/// An attachment on an inbound message. `file_ref` is a Telegram `file_id` or
-/// a Discord CDN URL; `channel_fetch_file` turns it into a local path.
+/// An attachment on an inbound message. `file_ref` is a Telegram `file_id`, or
+/// a Discord or Slack URL; `channel_fetch_file` turns it into a local path.
 #[derive(Serialize, Clone, Debug, PartialEq)]
 pub struct FileRef {
     voice: bool,
@@ -44,7 +46,7 @@ struct InboundMessage {
     sender_id: String,
     from: String,
     text: String,
-    /// "message" for a normal message, "callback" for a Telegram button press.
+    /// "message" for a normal message, "callback" for a button press.
     kind: String,
     files: Vec<FileRef>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -110,6 +112,8 @@ pub fn chunk_text(text: &str, max_units: usize) -> Vec<String> {
 
 const TELEGRAM_CHUNK: usize = 3900;
 const DISCORD_CHUNK: usize = 1900;
+/// Slack advises at most 4000 characters a message.
+const SLACK_CHUNK: usize = 3900;
 
 #[derive(Serialize)]
 pub struct BotInfo {
@@ -137,10 +141,18 @@ fn discord_api() -> String {
     api_root("FORGE_DISCORD_API", "https://discord.com/api/v10")
 }
 
-/// Show "typing…" on the phone while the agent works. Best effort: both
-/// providers expire the indicator after a few seconds, so callers repeat it.
+fn slack_api() -> String {
+    api_root("FORGE_SLACK_API", "https://slack.com/api")
+}
+
+/// Show "typing…" on the phone while the agent works. Best effort: providers
+/// expire the indicator after a few seconds, so callers repeat it. Slack has
+/// none for bots.
 #[tauri::command]
 pub async fn channel_typing(kind: String, token: String, chat_id: String) -> Result<(), String> {
+    if kind == "slack" {
+        return Ok(());
+    }
     tauri::async_runtime::spawn_blocking(move || {
         let agent = ureq_agent();
         let _ = if kind == "discord" {

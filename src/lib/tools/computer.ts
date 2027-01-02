@@ -116,7 +116,7 @@ export const sendFileTool: ClientTool = {
     name: "send_file",
     description:
       "Send a file from the user's machine as a real attachment (any file type, not just text) " +
-      "to whichever channel this conversation is on — Discord or Telegram. Only works when the " +
+      "to whichever channel this conversation is on — Telegram, Discord or Slack. Only works when the " +
       "conversation arrived through a connected channel; say so if it didn't, don't fall back to " +
       "read_file. Desktop only, 20MB cap. The user may be asked first.",
     input_schema: {
@@ -130,7 +130,7 @@ export const sendFileTool: ClientTool = {
     if (!ctx.channel) {
       return (
         "Error: this conversation isn't connected to a channel, so there's nowhere to send " +
-        "the file. Tell the user to ask from Discord or Telegram instead."
+        "the file. Tell the user to ask from Telegram, Discord or Slack instead."
       );
     }
     const path = str(input.path);
@@ -147,6 +147,8 @@ export const sendFileTool: ClientTool = {
       const { token, chatId, kind } = ctx.channel;
       if (kind === "discord") {
         await invoke("discord_send_file", { token, channelId: chatId, path });
+      } else if (kind === "slack") {
+        await invoke("slack_send_file", { token, chatId, path });
       } else {
         await invoke("telegram_send_file", { token, chatId, path });
       }
@@ -157,10 +159,12 @@ export const sendFileTool: ClientTool = {
   },
 };
 
-/** Post an image to a channel conversation (a photo on Telegram, an attachment on Discord). */
+/** Post an image to a channel conversation (a photo on Telegram, an attachment elsewhere). */
 export async function sendImageToChannel(channel: ChannelRef, path: string, caption: string): Promise<void> {
   if (channel.kind === "telegram") {
     await invoke("telegram_send_photo", { token: channel.token, chatId: channel.chatId, path, caption });
+  } else if (channel.kind === "slack") {
+    await invoke("slack_send_file", { token: channel.token, chatId: channel.chatId, path, caption });
   } else {
     await invoke("discord_send_file", { token: channel.token, channelId: channel.chatId, path });
   }

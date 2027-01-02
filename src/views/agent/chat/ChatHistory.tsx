@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Conversation } from "@/types/domain";
 import { Icon } from "@/components/Icon";
+import { BOT_NAME } from "@/lib/shared/bots";
 import { Button, Modal } from "@/components/ui";
 import { chatDrafts } from "@/lib/ui/chatDrafts";
 import { relativeTime } from "@/lib/shared/format";
@@ -89,7 +90,7 @@ export function ChatHistory({
             <div className="min-w-0 flex-1">
               <div className="truncate text-sm font-medium">{c.title || "New chat"}</div>
               <div className="mt-0.5 truncate text-xs text-ink-3">
-                {c.origin && (c.origin.kind === "telegram" ? "Telegram" : "Discord") + " · " + c.origin.from + " · "}
+                {c.origin && BOT_NAME[c.origin.kind] + " · " + c.origin.from + " · "}
                 {relativeTime(c.updatedAt)}
               </div>
             </div>

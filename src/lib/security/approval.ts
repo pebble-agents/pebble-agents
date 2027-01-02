@@ -1,3 +1,4 @@
+import type { BotKind } from "@/types/domain";
 import { invoke } from "@/lib/platform";
 import { useGaps } from "@/stores/gaps";
 import { whileWaiting } from "@/stores/presence";
@@ -25,7 +26,7 @@ export type ApprovalResult = "ok" | "denied" | "timeout";
 
 /** A channel conversation a turn is answering (see ToolContext.channel). */
 export interface ChannelRef {
-  kind: "discord" | "telegram";
+  kind: BotKind;
   token: string;
   chatId: string;
   /** `${agentId}__${channelId}` — identifies the bot. */

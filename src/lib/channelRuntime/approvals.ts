@@ -13,6 +13,7 @@
 import { nanoid } from "nanoid";
 import type { ApprovalRequest, ApprovalResult, ChannelRef, TurnState } from "@/lib/security/approval";
 import { forPhone, shorten } from "@/lib/shared/phoneText";
+import { commandText } from "@/lib/shared/bots";
 import { useGaps } from "@/stores/gaps";
 import { errorMessage } from "@/lib/shared/runError";
 import { chatKeyOf, quiet, rt, sendText, updateText } from "./send";
@@ -47,7 +48,7 @@ interface PendingApproval {
 
 const pending = new Map<string, PendingApproval>();
 
-/** A shared Discord channel may have several paired users. Trust belongs to one. */
+/** A shared Discord or Slack channel may have several paired users. Trust belongs to one. */
 export const trustKey = (ref: ChannelRef) => (ref.senderId ? chatKeyOf(ref) + ":" + ref.senderId : chatKeyOf(ref));
 
 export function revokeChannel(key: string) {
@@ -63,12 +64,13 @@ export function pendingActions(ref: ChannelRef) {
     .map((p) => `${p.says}\nReply “yes ${p.code}” or “no ${p.code}”.`);
 }
 
-const LABELS: Record<Decision, string> = {
-  ok: "✅ Allowed",
-  trust: "✅ Allowed for 15 minutes. Send /lock to stop sooner",
-  no: "✖️ Not allowed",
-  timeout: "⌛ No answer, so it was not done",
-};
+const labelFor = (ref: ChannelRef, decision: Decision) =>
+  ({
+    ok: "✅ Allowed",
+    trust: `✅ Allowed for 15 minutes. Send ${commandText(ref.kind, "lock")} to stop sooner`,
+    no: "✖️ Not allowed",
+    timeout: "⌛ No answer, so it was not done",
+  })[decision];
 
 const RESULTS: Record<Decision, ApprovalResult> = { ok: "ok", trust: "ok", no: "denied", timeout: "timeout" };
 
@@ -84,7 +86,7 @@ export function settle(id: string, decision: Decision): boolean {
     rt().setTrust(trustKey(p.ref), Date.now() + TRUST_MS);
     if (p.turn?.untrusted) trustedDespiteWarning.add(p.turn);
   }
-  const label = LABELS[decision];
+  const label = labelFor(p.ref, decision);
   if (p.messageId) quiet(updateText(p.ref, p.messageId, `${label}: ${p.says}`));
   rt().log(p.ref.key, "approval", `${label}: ${p.says}`);
   p.resolve(RESULTS[decision]);
@@ -232,7 +234,7 @@ export async function remoteApprove(req: ApprovalRequest & { channel: ChannelRef
       (messageId) => {
         rt().setError(ref.key, "");
         request.messageId = messageId;
-        if (request.decision) quiet(updateText(ref, messageId, `${LABELS[request.decision]}: ${says}`));
+        if (request.decision) quiet(updateText(ref, messageId, `${labelFor(ref, request.decision)}: ${says}`));
       },
       (error) => {
         if (request.decision) return;
@@ -268,7 +270,12 @@ export function typedAnswer(ref: ChannelRef, text: string): boolean {
   const mine = [...pending.entries()].filter(([, p]) => matchesRecipient(p.ref, ref));
   const named = !whole && target ? mine.find(([id, p]) => p.code === target || id === target) : undefined;
   if (!whole && target && !named) {
-    quiet(sendText(ref, "That question is no longer open. Send /pending to see what is waiting."));
+    quiet(
+      sendText(
+        ref,
+        `That question is no longer open. Send ${commandText(ref.kind, "pending")} to see what is waiting.`,
+      ),
+    );
     return true;
   }
   const chosen = named ?? mine[mine.length - 1];
@@ -279,7 +286,7 @@ export function typedAnswer(ref: ChannelRef, text: string): boolean {
     return true;
   }
   // A bare "yes" in a shared or busy chat could mean anything. Ask for the number.
-  if (!named && (ref.kind === "discord" || p.fresh)) {
+  if (!named && (ref.kind !== "telegram" || p.fresh)) {
     quiet(sendText(ref, `${p.says}.\n\nReply “yes ${p.code}” to allow or “no ${p.code}” to refuse.`));
     return true;
   }

@@ -6,6 +6,7 @@ import { Icon } from "@/components/Icon";
 import { useDialog } from "@/hooks/useDialog";
 import { useChannelRuntime, channelKey } from "@/stores/channelRuntime";
 import { cancelPairing, removeOwner, startPairing } from "@/lib/channelRuntime";
+import { commandText } from "@/lib/shared/bots";
 import { relativeTime } from "@/lib/shared/format";
 
 /** Paired phones, and pairing a new one. */
@@ -42,7 +43,8 @@ export function Owners({
   };
 
   const left = pairing ? Math.max(0, Math.ceil((pairing.expiresAt - now) / 1000)) : 0;
-  const pairTarget = channel.kind === "telegram" ? (bot ? `@${bot}` : "your bot") : "the Discord channel";
+  const pairTarget = channel.kind === "discord" ? "the Discord channel" : bot ? `@${bot}` : "your bot";
+  const pairCommand = pairing && commandText(channel.kind, `pair ${pairing.code}`);
 
   return (
     <div className="space-y-2">
@@ -66,6 +68,7 @@ export function Owners({
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0 text-[13px] text-ink-2">
               Send this command to <strong className="font-medium text-ink">{pairTarget}</strong> from your phone.
+              {channel.kind === "slack" && " A direct message pairs that chat; a channel is paired on its own."}
             </div>
             <button className="text-xs text-ink-3 hover:text-ink" onClick={() => cancelPairing(host, channel)}>
               Cancel
@@ -73,7 +76,7 @@ export function Owners({
           </div>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <code className="select-all font-mono text-xl font-semibold text-ink">/pair {pairing.code}</code>
+              <code className="select-all font-mono text-xl font-semibold text-ink">{pairCommand}</code>
               <p className="mt-1 text-xs text-ink-3">
                 Expires in {Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}
               </p>
@@ -81,7 +84,7 @@ export function Owners({
             <Button
               onClick={async () => {
                 try {
-                  await navigator.clipboard.writeText(`/pair ${pairing.code}`);
+                  await navigator.clipboard.writeText(pairCommand!);
                   setCopy({ code: pairing.code, success: true });
                 } catch {
                   setCopy({ code: pairing.code, success: false });

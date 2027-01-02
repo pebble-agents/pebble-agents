@@ -1,7 +1,7 @@
 /**
  * Live channel runtime (desktop): the phone side of Pebble Agents.
  *
- * The Rust side polls Telegram/Discord and emits `channel://message`; each
+ * The Rust side listens to Telegram, Discord and Slack and emits `channel://message`; each
  * message flows through inbound.ts. Modules:
  *  - send.ts      — outbound text, shared helpers
  *  - approvals.ts — phone approvals and trust windows
@@ -14,6 +14,7 @@
 import type { Agent, Channel } from "@/types/domain";
 import { invoke, isDesktop } from "@/lib/platform";
 import { setPhoneApprover, type ChannelRef } from "@/lib/security/approval";
+import { isBotKind } from "@/lib/shared/bots";
 import { errorMessage } from "@/lib/shared/runError";
 import { useGaps } from "@/stores/gaps";
 import { useSettings } from "@/stores/settings";
@@ -27,8 +28,6 @@ export { sendText, discordSend, isPack, hostChannels, type Host, type InboundMes
 export { remoteApprove, revokeChannel, answerApproval, TRUST_MS, REMOTE_APPROVAL_TIMEOUT_MS } from "./approvals";
 export { startPairing, cancelPairing, checkPairCode, removeOwner, PAIR_TTL_MS, MAX_PAIR_ATTEMPTS } from "./pairing";
 export { handleInbound } from "./inbound";
-
-const isBotKind = (kind: Channel["kind"]): kind is "telegram" | "discord" => kind === "telegram" || kind === "discord";
 
 let listening: Promise<void> | undefined;
 
@@ -94,19 +93,28 @@ export function syncKeepAwake(): void {
   quiet(invoke("keep_awake", { on }));
 }
 
-/** Start a channel's bot poller. `host` is the agent or pack it fronts. */
+/** Slack channels the bot listens in, as typed: ids separated by commas or spaces. */
+const channelIds = (typed = "") => typed.split(/[\s,]+/).filter(Boolean);
+
+function startBot(key: string, { kind, token = "", config }: Channel) {
+  const args = { channelId: key, token };
+  if (kind === "discord")
+    return invoke<{ username: string }>("discord_start", { ...args, discordChannelId: config?.channelId ?? "" });
+  if (kind === "slack")
+    return invoke<{ username: string }>("slack_start", {
+      ...args,
+      appToken: config?.appToken ?? "",
+      allowedChannels: channelIds(config?.channelId),
+    });
+  return invoke<{ username: string }>("telegram_start", args);
+}
+
+/** Start a channel's bot. `host` is the agent or pack it fronts. */
 export async function startChannel(host: Host, channel: Channel): Promise<void> {
   const key = channelKey(host.id, channel.id);
   try {
     await initChannelListener();
-    const bot =
-      channel.kind === "discord"
-        ? await invoke<{ username: string }>("discord_start", {
-            channelId: key,
-            token: channel.token ?? "",
-            discordChannelId: channel.config?.channelId ?? "",
-          })
-        : await invoke<{ username: string }>("telegram_start", { channelId: key, token: channel.token ?? "" });
+    const bot = await startBot(key, channel);
     rt().setRunning(key, true);
     rt().setError(key, "");
     rt().setBotName(key, bot.username);

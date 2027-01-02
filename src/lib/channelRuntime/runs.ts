@@ -3,6 +3,7 @@ import type { ErrorKind } from "@/types/domain";
 import type { ChannelRef } from "@/lib/security/approval";
 import { invoke } from "@/lib/platform";
 import { logger } from "@/lib/platform/log";
+import { commandText } from "@/lib/shared/bots";
 import { classifyError, errorMessage, recoveryMessage } from "@/lib/shared/runError";
 import { forPhone, wantsCode } from "@/lib/shared/phoneText";
 import { runConversationTurn } from "@/lib/engine/conversationTurn";
@@ -16,7 +17,7 @@ import { hasPendingFor, remoteApprove } from "./approvals";
 import { chatKeyOf, hostChannels, isPack, quiet, rt, sendText, type Host, type InboundMessage } from "./send";
 import { channelKey } from "@/stores/channelRuntime";
 
-/** "typing…" expires after ~5s on both providers; refresh just before. */
+/** "typing…" expires after ~5s where there is one; refresh just before. */
 const TYPING_REFRESH_MS = 4500;
 const LOG_PREVIEW_CHARS = 140;
 
@@ -189,12 +190,13 @@ export function stillPaired(host: Host, ref: ChannelRef) {
 export function enqueue(host: Host, ref: ChannelRef, msg: InboundMessage): void {
   const chatKey = chatKeyOf(ref);
   if (rt().busy[chatKey]) {
+    const stop = commandText(ref.kind, "stop");
     quiet(
       sendText(
         ref,
         hasPendingFor(chatKey)
-          ? "I’m waiting for your answer to the question above. I’ll get to this message after that. Send /stop to cancel instead."
-          : "Got it. I’ll start on this as soon as I finish what I’m doing. Send /stop to cancel that.",
+          ? `I’m waiting for your answer to the question above. I’ll get to this message after that. Send ${stop} to cancel instead.`
+          : `Got it. I’ll start on this as soon as I finish what I’m doing. Send ${stop} to cancel that.`,
       ),
     );
   }

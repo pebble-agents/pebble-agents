@@ -3,6 +3,7 @@ import type { Channel } from "@/types/domain";
 import { Button, Toggle } from "@/components/ui";
 import { useDialog } from "@/hooks/useDialog";
 import { isPack, remoteApprove, revokeChannel, syncKeepAwake, type Host } from "@/lib/channelRuntime";
+import { commandText } from "@/lib/shared/bots";
 import { isRestricted } from "@/lib/security/agentPermissions";
 import { channelKey } from "@/stores/channelRuntime";
 import { useGaps } from "@/stores/gaps";
@@ -35,7 +36,7 @@ export function RemoteControls({
         title: `Let ${host.name} control this Mac from your phone?`,
         body:
           `It can look through your files and save new documents without asking. Anything important, like deleting, changing a file, running a program or using the screen, waits for your yes on the phone. ` +
-          "The /screenshot and /live commands share your screen in the chat immediately. Anyone in that chat can see it.",
+          `The ${commandText(kind, "screenshot")} and ${commandText(kind, "live")} commands share your screen in the chat immediately. Anyone in that chat can see it.`,
         confirmLabel: "Turn on",
         danger: false,
       });
@@ -118,8 +119,9 @@ export function RemoteControls({
       )}
       {channel.remoteControl && !restricted && (
         <p className="text-xs leading-relaxed text-ink-2">
-          Send <code>/screenshot</code> for one image or <code>/live</code> for three images five seconds apart.{" "}
-          <code>/stop</code> cancels updates. Everyone in the chat can see the images.
+          Send <code>{commandText(kind, "screenshot")}</code> for one image or <code>{commandText(kind, "live")}</code>{" "}
+          for three images five seconds apart. <code>{commandText(kind, "stop")}</code> cancels updates. Everyone in the
+          chat can see the images.
         </p>
       )}
       {owners.length > 0 && running && (

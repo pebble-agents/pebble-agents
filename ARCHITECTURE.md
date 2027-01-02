@@ -9,7 +9,7 @@ React webview that holds the product. There is no Pebble Agents server.
                      ┌───────────────────────── webview (src/) ─────────────────────────┐
  keyboard ──────────►│ views ─► hooks ─► engine ─► tools ─► security (approval gate)    │
                      │                     │  ▲                      │                  │
- Telegram/Discord ─┐ │                     │  └── channelRuntime     │  routines        │
+ Phone bots ───────┐ │                     │  └── channelRuntime     │  routines        │
                    │ │                     ▼                         ▼                  │
                    │ │            models · cli · history       platform.invoke          │
                    │ └──────────────────────────────┬───────────────────────────────────┘

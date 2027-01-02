@@ -3,7 +3,7 @@ import type { Gap } from "@/types/domain";
 import { exportGap } from "@/lib/packs/gapfile";
 import { applyBackup, collectBackup } from "@/lib/packs/backup";
 
-const SECRETS = ["123:BOT-TOKEN", "https://discord.com/api/webhooks/1/abc", "owner-42", "ghp_CONNECTOR"];
+const SECRETS = ["123:BOT-TOKEN", "https://discord.com/api/webhooks/1/abc", "owner-42", "ghp_CONNECTOR", "xapp-SLACK"];
 
 function gap(): Gap {
   return {
@@ -29,7 +29,7 @@ function gap(): Gap {
             token: "123:BOT-TOKEN",
             remoteControl: true,
             owners: [{ id: "owner-42", name: "Ada", chatId: "100", pairedAt: 1 }],
-            config: { webhook: "https://discord.com/api/webhooks/1/abc", trigger: "mention" },
+            config: { webhook: "https://discord.com/api/webhooks/1/abc", trigger: "mention", appToken: "xapp-SLACK" },
           },
         ],
       },
@@ -42,7 +42,7 @@ const gapsBlob = (g: Gap) => JSON.stringify({ state: { gaps: [g] }, version: 0 }
 beforeEach(() => localStorage.clear());
 
 describe("secrets never leave the device", () => {
-  it("exportGap strips bot token, webhook, owners, remote control and connector tokens", () => {
+  it("exportGap strips bot tokens, webhook, owners, remote control and connector tokens", () => {
     const text = exportGap(gap());
     for (const s of SECRETS) expect(text).not.toContain(s);
 
@@ -77,6 +77,7 @@ describe("secrets never leave the device", () => {
     expect(ch.remoteControl).toBe(true);
     expect(ch.owners[0].id).toBe("owner-42");
     expect(ch.config.webhook).toBe("https://discord.com/api/webhooks/1/abc");
+    expect(ch.config.appToken).toBe("xapp-SLACK");
     expect(agent.connectors[0]).toMatchObject({ scopes: ["ghp_CONNECTOR"], status: "connected" });
   });
 

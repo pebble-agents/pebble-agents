@@ -133,6 +133,15 @@ pub async fn channel_fetch_file(
                 .as_str()
                 .ok_or("Telegram didn't return the file.")?;
             format!("{}/file/bot{token}/{path}", telegram_api())
+        } else if kind == "slack" {
+            // This one is fetched with the bot token, so the host has to be
+            // Slack's own (or a debug build's fake, see api_root).
+            let test_host =
+                cfg!(debug_assertions) && std::env::var("FORGE_SLACK_API").is_ok_and(|a| file_ref.starts_with(&a));
+            if !test_host && !file_ref.starts_with("https://files.slack.com/") {
+                return Err("Refusing to fetch a Slack file from an unexpected host.".into());
+            }
+            file_ref.clone()
         } else {
             // Debug builds may point at a fake Discord (see api_root) — its
             // attachments are served from the same fake.
@@ -147,7 +156,24 @@ pub async fn channel_fetch_file(
             file_ref.clone()
         };
 
-        let resp = agent.get(&url).call().map_err(|e| redact(e, &token))?;
+        let resp = if kind == "slack" {
+            // Without permission Slack redirects to its login page. Following
+            // that would save the page as if it were the file.
+            let resp = ureq::AgentBuilder::new()
+                .redirects(0)
+                .timeout(Duration::from_secs(60))
+                .build()
+                .get(&url)
+                .set("Authorization", &format!("Bearer {}", token.trim()))
+                .call()
+                .map_err(|e| redact(e, &token))?;
+            if resp.status() != 200 {
+                return Err("Slack did not hand over the file. Its app needs the files:read permission.".into());
+            }
+            resp
+        } else {
+            agent.get(&url).call().map_err(|e| redact(e, &token))?
+        };
         let mut bytes = Vec::new();
         use std::io::Read;
         resp.into_reader()

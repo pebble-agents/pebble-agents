@@ -2,6 +2,7 @@
 import type { Agent } from "@/types/domain";
 import type { ChannelRef } from "@/lib/security/approval";
 import { isRestricted } from "@/lib/security/agentPermissions";
+import { BOT_NAME } from "@/lib/shared/bots";
 import { retrieveAsync } from "@/lib/knowledge";
 import { useGaps } from "@/stores/gaps";
 import { useGitHubPermissions } from "@/stores/githubPermissions";
@@ -32,7 +33,7 @@ const PLAIN_WORDS =
   "Only if they ask to see code may you show it.";
 
 function channelBrief(channel: ChannelRef): string {
-  const where = channel.kind === "telegram" ? "Telegram" : "Discord";
+  const where = BOT_NAME[channel.kind];
   return channel.remote
     ? `\n\nYou are talking to your user through ${where} on their phone; they are away from this computer. ` +
         "Do what they ask on this computer end to end with your tools instead of telling them how. Ordinary " +

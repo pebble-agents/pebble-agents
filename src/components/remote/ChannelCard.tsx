@@ -152,12 +152,16 @@ export function ChannelCard({ host, kind, setup = false }: { host: Host; kind: C
         </div>
       )}
 
-      {!setup && connected && !editing && kind === "discord" && (
+      {!setup && connected && !editing && kind !== "telegram" && (
         <div className="px-4 pb-3">
           <Toggle
             checked={channel?.config?.trigger !== "mention"}
             label="Reply without a mention"
-            description="When off, paired people must @mention the bot to get a reply."
+            description={
+              kind === "slack"
+                ? "When off, paired people must @mention the bot in a channel. Direct messages always get a reply."
+                : "When off, paired people must @mention the bot to get a reply."
+            }
             onChange={(on) => void save({ config: { trigger: on ? "all" : "mention" } }, false)}
           />
         </div>
@@ -268,7 +272,7 @@ export function ChannelCard({ host, kind, setup = false }: { host: Host; kind: C
                     className="text-[13px] font-medium text-ink-2 hover:text-ink"
                     onClick={() => setEditing(true)}
                   >
-                    Change token{kind === "discord" ? " or channel" : ""}
+                    Change {{ telegram: "token", discord: "token or channel", slack: "tokens or channels" }[kind]}
                   </button>
                   <button className="text-[13px] font-medium text-danger hover:underline" onClick={disconnect}>
                     Disconnect

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Icon } from "@/components/Icon";
+import { BOT_NAME } from "@/lib/shared/bots";
 import type { Conversation } from "@/types/domain";
 
 /** Who the chat is with, and the way to a new or an earlier one. */
@@ -25,7 +26,7 @@ export function ChatHeader({
       {heading ?? <h1 className="min-w-0 flex-1 truncate text-sm font-semibold">{title}</h1>}
       {origin && (
         <span className="hidden truncate text-xs text-ink-3 sm:block">
-          {origin.kind === "telegram" ? "Telegram" : "Discord"} · {origin.from}
+          {BOT_NAME[origin.kind]} · {origin.from}
         </span>
       )}
       <div className="flex shrink-0 items-center">

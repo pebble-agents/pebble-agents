@@ -39,7 +39,7 @@ export const sections: Section[] = [
         label: "Phone access",
         to: "/remote",
         icon: "phone",
-        keywords: "discord telegram bots remote approvals screenshots live",
+        keywords: "discord telegram slack bots remote approvals screenshots live",
       },
       { label: "Appearance", to: "/settings?tab=appearance", icon: "user", keywords: "profile name theme" },
       { label: "Your data", to: "/settings?tab=data", icon: "download", keywords: "backup export import restore" },

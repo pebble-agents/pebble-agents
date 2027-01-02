@@ -34,7 +34,7 @@ const SECRET_KEY = /token|secret|password|passwd|api[-_]?key|authorization|cooki
 const SECRET_VALUES: RegExp[] = [
   /sk-ant-[A-Za-z0-9_-]{8,}/g, // Anthropic keys and OAuth tokens
   /\b\d{6,}:[A-Za-z0-9_-]{30,}\b/g, // Telegram bot tokens
-  /\bxox[abpr]-[A-Za-z0-9-]{10,}/g, // Slack
+  /\b(xox[abpr]|xapp)-[A-Za-z0-9-]{10,}/g, // Slack
   /\b(ghp|gho|ghs|github_pat|secret|ntn)_[A-Za-z0-9_]{10,}/g, // GitHub, Notion
   /\b[MNO][A-Za-z\d]{23,}\.[\w-]{6}\.[\w-]{27,}\b/g, // Discord bot tokens
   /(Bearer|Bot)\s+[A-Za-z0-9._~+/=-]{8,}/gi, // auth headers

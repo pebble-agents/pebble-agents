@@ -243,8 +243,8 @@ is edited in two places.
   folders (`.ssh`, `.aws`, `.gnupg`, gcloud) blocked outright
 - **Claude Code runtime** — in-built bridge to the local CLI: auto-detect or
   in-app install, $0 API cost, pack MCP servers + env mounted per turn
-- **Remote** — message a pack or an agent from your phone over Telegram or
-  Discord and have it work on this Mac (see below)
+- **Remote** — message a pack or an agent from your phone over Telegram,
+  Discord or Slack and have it work on this Mac (see below)
 - **Schedules** — cron routines per agent, on their pack's Schedules tab; minutes missed while the window
   was throttled are caught up
 - **Activity** — on each pack's page: every run with token and cost accounting, plus spend and
@@ -325,7 +325,7 @@ device and is excluded from pack exports and backups.
 
 ## Remote control from your phone
 
-Connect a pack or an agent to a Telegram or Discord bot (**Remote →
+Connect a pack or an agent to a Telegram, Discord or Slack bot (**Remote →
 Connect**), pair your phone, and message it from anywhere —
 "find the invoice PDF from last week and send it to me", "run the test suite
 and tell me what failed", "open Figma and screenshot the dashboard".
@@ -342,16 +342,25 @@ and tell me what failed", "open Figma and screenshot the dashboard".
   send the one-time `/pair 123456` code to the bot. Codes expire after 10
   minutes, work once, and burn after 5 wrong guesses; everyone else gets a
   refusal and shows up in the Remote activity log.
+- **Slack.** The setup guide has a manifest to paste into Slack, which creates
+  the app with the right permissions. You then copy two tokens: the bot token
+  (`xoxb-`) and an app-level token (`xapp-`) for Socket Mode, so your Mac connects
+  out to Slack and no server is involved. People can message the bot directly; it
+  answers in a channel only if you list that channel's ID, and each person pairs
+  in each chat they use. Slack keeps `/` for its own commands, so type `!pair`,
+  `!stop` and so on. Give every pack or agent its own Slack app. Voice notes
+  are not transcribed there. This is separate from the Slack connected service,
+  which lets agents use Slack as a tool.
 - **Remote control** (per bot, off by default). With it on, the agent may run
   commands, edit files, look at the screen, click and type. **You are only
   asked about decisions that matter.** Everyday steps, like looking through your
   files or saving a new document or sending you a file, just happen and are listed under Activity.
   Using the screen is asked once per task. Deleting, changing existing files,
   sending anything to someone else and running programs always wait for you, in one plain
-  sentence with *Allow*, *Allow 15 min* and *Don't allow*. On Discord, answer
-  with the number in the message: `yes 42` or `no 42` (`details 42` shows the
+  sentence with *Allow*, *Allow 15 min* and *Don't allow*. Telegram and Slack
+  show buttons; on Discord, answer with the number in the message: `yes 42` or `no 42` (`details 42` shows the
   exact action, `/pending` lists what is waiting). Only the paired account that
-  started the task can answer in Discord. The request expires after ten minutes.
+  started the task can answer in Discord or Slack. The request expires after ten minutes.
   Risky actions proposed after the agent read outside content (a web page, a
   file, command output) ask again even inside the 15 minutes. `/lock` ends the
   window early.
@@ -360,7 +369,7 @@ and tell me what failed", "open Figma and screenshot the dashboard".
 - **Voice notes.** Pick a voice model in **Models → Local → Voice** to turn them
   into text on this Mac, or add a Groq key under Cloud. You confirm the words
   before anything happens.
-- **Reply preferences.** Open the Discord connection in Phone access and
+- **Reply preferences.** Open the Discord or Slack connection in Phone access and
   change **Reply without a mention** whenever you like. Turn on **Send Mac
   approvals to this chat** to receive requests for desktop tasks too. Before
   leaving, use **Test approval delivery** and answer from Discord. Keep Pebble Agents
@@ -386,7 +395,7 @@ answers the CLI's `--permission-prompt-tool`, so every Bash/Write/Edit the CLI
 wants goes through the in-app dialog or your phone. Unattended runs with no
 phone to ask still have the CLI's machine tools withheld.
 
-Bot tokens, webhooks, paired phones and connector tokens never leave the
+Bot and app tokens, webhooks, paired phones and connector tokens never leave the
 device: they are stripped from exported `.gap` files, share codes and backups
 (restoring a backup keeps this device's own).
 

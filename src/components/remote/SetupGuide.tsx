@@ -1,6 +1,8 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Icon } from "@/components/Icon";
+import { Button } from "@/components/ui";
 import { PROVIDER, type ChannelKind } from "./provider";
+import { SLACK_MANIFEST } from "./slackManifest";
 
 function Step({ n, children }: { n: number; children: ReactNode }) {
   return (
@@ -9,6 +11,36 @@ function Step({ n, children }: { n: number; children: ReactNode }) {
         {n}
       </span>
       <div className="min-w-0 flex-1">{children}</div>
+    </div>
+  );
+}
+
+function CopyManifest() {
+  const [note, setNote] = useState("");
+  return (
+    <div className="mt-2 space-y-2">
+      <pre
+        aria-label="Slack app manifest"
+        className="max-h-28 select-all overflow-auto rounded-md border border-border bg-surface-2 p-2 font-mono text-[11px]"
+      >
+        {SLACK_MANIFEST}
+      </pre>
+      <Button
+        className="h-7 px-2 text-xs"
+        onClick={() =>
+          navigator.clipboard.writeText(SLACK_MANIFEST).then(
+            () => setNote("Copied"),
+            () => setNote("Select the text above to copy it manually."),
+          )
+        }
+      >
+        Copy manifest
+      </Button>
+      {note && (
+        <span role="status" className="ml-2 text-xs text-ink-3">
+          {note}
+        </span>
+      )}
     </div>
   );
 }
@@ -40,6 +72,37 @@ export function SetupGuide({ kind }: { kind: ChannelKind }) {
               Turn on <strong className="text-ink">Remote control</strong> if this agent should be able to act on this
               Mac. Screen requests share images directly in the chat.
             </Step>
+          </>
+        ) : kind === "slack" ? (
+          <>
+            <Step n={1}>
+              At <strong className="text-ink">api.slack.com/apps</strong> choose{" "}
+              <strong className="text-ink">Create New App → From a manifest</strong>, pick your workspace, and paste
+              this as JSON. It sets the permissions and turns on Socket Mode.
+              <CopyManifest />
+            </Step>
+            <Step n={2}>
+              Under <strong className="text-ink">Basic Information → App-Level Tokens</strong> generate a token with{" "}
+              <code className="font-mono">connections:write</code>. It starts with{" "}
+              <code className="font-mono">xapp-</code>.
+            </Step>
+            <Step n={3}>
+              Under <strong className="text-ink">Install App</strong> install it, then copy the bot token. It starts
+              with <code className="font-mono">xoxb-</code>.
+            </Step>
+            <Step n={4}>
+              To use it in a channel, type <code className="font-mono">/invite</code> and the bot’s name there, then
+              copy the Channel ID from the bottom of the channel’s details.
+            </Step>
+            <Step n={5}>
+              Paste them here, <strong className="text-ink">Connect &amp; start</strong>, then send the{" "}
+              <code className="font-mono">!pair</code> code to the bot. Commands start with{" "}
+              <code className="font-mono">!</code> because Slack keeps <code className="font-mono">/</code> for its own.
+            </Step>
+            <p className="text-xs text-ink-3">
+              Make one Slack app for each pack or agent. Two bots sharing an app would each get only some of the
+              messages.
+            </p>
           </>
         ) : (
           <>

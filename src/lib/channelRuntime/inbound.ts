@@ -11,7 +11,8 @@ import type { ChannelRef } from "@/lib/security/approval";
 import { useGaps } from "@/stores/gaps";
 import { channelKey } from "@/stores/channelRuntime";
 import { settleFromChat, typedAnswer, type Decision } from "./approvals";
-import { HELP, commandFor } from "./commands";
+import { commandText, isBotKind } from "@/lib/shared/bots";
+import { commandFor, helpFor } from "./commands";
 import { checkPairCode } from "./pairing";
 import { enqueue } from "./runs";
 import { chatKeyOf, hostChannels, quiet, rt, sendText, type Host, type InboundMessage } from "./send";
@@ -39,7 +40,7 @@ function handleStranger(host: Host, channel: Channel, ref: ChannelRef, msg: Inbo
     quiet(
       sendText(
         ref,
-        "🔒 This is a private Pebble Agents agent.\n\nIs it yours? Open Pebble Agents on your Mac, go to Phone access and choose Pair a phone. Then send /pair and the code you see.",
+        `🔒 This is a private Pebble Agents agent.\n\nIs it yours? Open Pebble Agents on your Mac, go to Phone access and choose Pair a phone. Then send ${commandText(ref.kind, "pair")} and the code you see.`,
       ),
     );
     return;
@@ -60,7 +61,7 @@ function handleStranger(host: Host, channel: Channel, ref: ChannelRef, msg: Inbo
   const owner: ChannelOwner = { id: msg.sender_id, name: msg.from, chatId: msg.chat_id, pairedAt: Date.now() };
   useGaps.getState().upsertChannel(host.id, { ...channel, owners: [...(channel.owners ?? []), owner] });
   rt().log(ref.key, "security", `Paired ${who}`);
-  quiet(sendText(ref, `✅ Paired with ${host.name}.\n\n${HELP}`));
+  quiet(sendText(ref, `✅ Paired with ${host.name}.\n\n${helpFor(ref.kind)}`));
 }
 
 export async function handleInbound(msg: InboundMessage): Promise<void> {
@@ -68,17 +69,19 @@ export async function handleInbound(msg: InboundMessage): Promise<void> {
   const token = found?.channel.token;
   if (!found || !token) return;
   const { host, channel } = found;
+  if (!isBotKind(channel.kind)) return;
   const ref: ChannelRef = {
-    kind: channel.kind === "discord" ? "discord" : "telegram",
+    kind: channel.kind,
     token,
     chatId: msg.chat_id,
     key: msg.channel_id,
     senderId: msg.sender_id,
     remote: !!channel.remoteControl,
   };
-  const text = msg.text.trim();
+  // Commands are written "!stop" on Slack; from here on they read the same everywhere.
+  const text = channel.kind === "slack" ? msg.text.trim().replace(/^!(?=\w)/, "/") : msg.text.trim();
 
-  const mentionOnly = channel.kind === "discord" && channel.config?.trigger === "mention" && !msg.mentioned;
+  const mentionOnly = channel.kind !== "telegram" && channel.config?.trigger === "mention" && !msg.mentioned;
   if (!(channel.owners ?? []).some((o) => o.id === msg.sender_id && o.chatId === msg.chat_id)) {
     if (mentionOnly && !/^\/pair\b/i.test(text)) return;
     handleStranger(host, channel, ref, msg, text);

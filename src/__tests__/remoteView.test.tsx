@@ -63,6 +63,23 @@ it("starts Discord setup with the chosen provider and accepts Enter to save", as
   });
 });
 
+it("connects Slack with both tokens, and needs no channel", async () => {
+  const agent = createAgent();
+  const user = openPage();
+  await user.click(screen.getByRole("button", { name: "Connect Slack" }));
+  const dialog = within(screen.getByRole("dialog"));
+  await user.click(dialog.getByRole("button", { name: "Continue" }));
+  await user.type(dialog.getByLabelText("Bot token"), "xoxb-1");
+  expect(dialog.getByRole("button", { name: "Save connection" })).toBeDisabled();
+  await user.type(dialog.getByLabelText("App-level token"), "xapp-1{Enter}");
+  expect(useGaps.getState().findAgent(agent.id)?.agent.channels[0]).toMatchObject({
+    kind: "slack",
+    token: "xoxb-1",
+    // Only @mentions in channels, unless the user chooses otherwise.
+    config: { appToken: "xapp-1", channelId: "", trigger: "mention" },
+  });
+});
+
 it("opens a live bot's pairing command directly and keeps Discord message controls visible", async () => {
   const agent = createAgent();
   const key = connect(agent.id);

@@ -9,7 +9,7 @@ export interface ToolContext {
   onActivity?: (label: string) => void;
   /**
    * Set when this turn is answering an inbound message on a connected channel
-   * (Discord/Telegram) rather than the in-app chat. Lets tools like send_file
+   * (Telegram, Discord or Slack) rather than the in-app chat. Lets tools like send_file
    * reply through that same channel, and routes approvals to the phone when
    * the channel has remote control on.
    */
